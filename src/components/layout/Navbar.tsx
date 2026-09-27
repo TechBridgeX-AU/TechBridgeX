@@ -44,29 +44,29 @@ export function Navbar() {
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-50 flex items-center justify-center p-4 sm:p-6 pointer-events-none">
+      <header className="fixed top-0 left-0 right-0 z-50 flex items-center justify-center p-3 sm:p-6 pointer-events-none">
         <motion.nav
           initial={{ y: -100, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className={`pointer-events-auto flex items-center justify-between gap-6 sm:gap-8 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full transition-all duration-300 border ${
+          className={`pointer-events-auto flex items-center justify-between gap-3 sm:gap-8 px-4 sm:px-6 py-2 sm:py-2.5 rounded-full transition-all duration-300 border w-full max-w-5xl ${
             scrolled
-              ? "bg-[#0E1017]/85 backdrop-blur-xl border-white/15 shadow-[0_8px_32px_rgba(0,0,0,0.6)]"
-              : "bg-[#0E1017]/40 backdrop-blur-md border-white/10"
+              ? "bg-[#0E1017]/90 backdrop-blur-xl border-white/15 shadow-[0_8px_32px_rgba(0,0,0,0.6)]"
+              : "bg-[#0E1017]/60 backdrop-blur-md border-white/10"
           }`}
         >
           {/* Brand Logo */}
           <a
             href="#hero"
-            className="flex items-center gap-2 group cursor-pointer"
+            className="flex items-center gap-2 group cursor-pointer shrink-0"
             data-cursor-label="HOME"
           >
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#141722] to-[#1A1E2C] border border-[#00F0FF]/50 flex items-center justify-center transition-transform duration-300 group-hover:scale-105 group-hover:border-[#00F0FF]">
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#141722] to-[#1A1E2C] border border-[#00F0FF]/50 flex items-center justify-center transition-transform duration-300 group-hover:scale-105 group-hover:border-[#00F0FF] shadow-[0_0_15px_rgba(0,240,255,0.15)]">
               <span className="font-display font-black text-sm text-[#00F0FF] tracking-tighter">
                 TB<span className="text-white">X</span>
               </span>
             </div>
-            <span className="font-display font-bold text-sm tracking-wider text-white hidden md:inline-block">
+            <span className="font-display font-bold text-sm tracking-wider text-white">
               TechBridge<span className="text-[#00F0FF]">X</span>
             </span>
           </a>
@@ -98,12 +98,12 @@ export function Navbar() {
           </div>
 
           {/* Right Action / Mobile Toggle */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <MagneticButton
               href="#contact"
               variant="primary"
               size="sm"
-              cursorLabel="TALK"
+              cursorLabel="START"
               className="hidden sm:inline-flex"
             >
               Start Project <ArrowUpRight className="w-3.5 h-3.5" />
@@ -113,10 +113,10 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden w-9 h-9 rounded-full bg-white/[0.05] border border-white/10 flex items-center justify-center text-white hover:text-[#00F0FF] transition-colors"
+              className="lg:hidden w-9 h-9 rounded-full bg-white/[0.05] border border-white/10 flex items-center justify-center text-white hover:text-[#00F0FF] hover:border-[#00F0FF]/50 transition-colors"
               aria-label="Toggle navigation menu"
             >
-              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              {mobileMenuOpen ? <X className="w-5 h-5 text-[#00F0FF]" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </motion.nav>
@@ -130,31 +130,38 @@ export function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-40 bg-[#08090C]/95 backdrop-blur-2xl flex flex-col justify-between p-8 pt-28 lg:hidden"
+            className="fixed inset-0 z-40 bg-[#08090C]/95 backdrop-blur-2xl flex flex-col justify-between p-6 sm:p-8 pt-24 sm:pt-28 lg:hidden overflow-y-auto"
           >
             <div className="flex flex-col gap-6">
-              <span className="font-mono text-xs text-[#00F0FF] tracking-widest uppercase">
-                // NAVIGATION
-              </span>
-              <div className="flex flex-col gap-4">
+              <div className="flex items-center justify-between">
+                <span className="font-mono text-xs text-[#00F0FF] tracking-widest uppercase">
+                  // NAVIGATION
+                </span>
+                <span className="font-mono text-[10px] text-white/40">
+                  MELBOURNE · SYDNEY
+                </span>
+              </div>
+
+              <div className="flex flex-col gap-2">
                 {navLinks.map((link, i) => (
                   <motion.a
                     key={link.id}
                     href={link.href}
                     onClick={() => setMobileMenuOpen(false)}
-                    initial={{ x: -30, opacity: 0 }}
+                    initial={{ x: -20, opacity: 0 }}
                     animate={{ x: 0, opacity: 1 }}
-                    transition={{ delay: i * 0.08 + 0.1 }}
-                    className="font-display text-2xl sm:text-3xl font-bold text-white hover:text-[#00F0FF] transition-colors flex items-center justify-between"
+                    transition={{ delay: i * 0.06 + 0.05 }}
+                    className="py-3 px-3 rounded-xl hover:bg-white/[0.03] font-display text-2xl sm:text-3xl font-bold text-white hover:text-[#00F0FF] transition-all flex items-center justify-between group"
+                    data-cursor-label={link.label.toUpperCase()}
                   >
                     <span>{link.label}</span>
-                    <span className="font-mono text-xs text-white/30">0{i + 1}</span>
+                    <span className="font-mono text-xs text-white/30 group-hover:text-[#00F0FF] transition-colors">0{i + 1}</span>
                   </motion.a>
                 ))}
               </div>
             </div>
 
-            <div className="space-y-4 pt-8 border-t border-white/10">
+            <div className="space-y-4 pt-6 border-t border-white/10 mt-6">
               <MagneticButton
                 href="#contact"
                 variant="primary"
@@ -162,11 +169,13 @@ export function Navbar() {
                 className="w-full justify-center"
                 onClick={() => setMobileMenuOpen(false)}
               >
-                Start A Project <ArrowUpRight className="w-4 h-4" />
+                Start A Project <ArrowUpRight className="w-4 h-4 ml-1" />
               </MagneticButton>
-              <div className="flex justify-between items-center text-xs font-mono text-[#9DA3AE]">
+              <div className="flex flex-col xs:flex-row justify-between items-start xs:items-center gap-2 text-xs font-mono text-[#9DA3AE]">
                 <span>AUSTRALIA (AEST)</span>
-                <span>hello@techbridgex.com.au</span>
+                <a href="mailto:hello@techbridgex.com.au" className="text-[#00F0FF] hover:underline">
+                  hello@techbridgex.com.au
+                </a>
               </div>
             </div>
           </motion.div>

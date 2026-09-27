@@ -82,30 +82,30 @@ export function ServiceVisual({ type, isActive = true }: ServiceVisualProps) {
 
     case "software":
       return (
-        <div className="relative w-full h-full min-h-[220px] rounded-xl bg-[#0E1017] border border-white/10 p-5 flex items-center justify-center overflow-hidden">
+        <div className="relative w-full h-full min-h-[220px] rounded-xl bg-[#0E1017] border border-white/10 p-3 sm:p-5 flex items-center justify-center overflow-hidden">
           {/* Micro Grid Background */}
           <div className="absolute inset-0 bg-tech-grid-dense opacity-25" />
 
           {/* Central Distributed Core */}
-          <div className="relative z-10 w-full flex items-center justify-around">
+          <div className="relative z-10 w-full flex items-center justify-between sm:justify-around gap-1 sm:gap-2">
             {/* Node 1: API Gateway */}
             <motion.div
               animate={{ scale: isActive ? [1, 1.05, 1] : 1 }}
               transition={{ repeat: Infinity, duration: 2.5 }}
-              className="flex flex-col items-center gap-1.5"
+              className="flex flex-col items-center gap-1.5 shrink-0"
             >
-              <div className="w-12 h-12 rounded-lg bg-[#141722] border border-white/15 flex items-center justify-center shadow-lg">
-                <span className="font-mono text-[11px] text-[#9DA3AE]">API</span>
+              <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-lg bg-[#141722] border border-white/15 flex items-center justify-center shadow-lg">
+                <span className="font-mono text-[10px] sm:text-[11px] text-[#9DA3AE]">API</span>
               </div>
-              <span className="font-mono text-[9px] text-white/50">GATEWAY</span>
+              <span className="font-mono text-[8px] sm:text-[9px] text-white/50">GATEWAY</span>
             </motion.div>
 
             {/* Connecting Pulse Line */}
-            <div className="relative w-16 h-[2px] bg-white/10 overflow-hidden">
+            <div className="relative flex-1 max-w-[4rem] min-w-[16px] h-[2px] bg-white/10 overflow-hidden">
               <motion.div
                 animate={{ x: ["-100%", "200%"] }}
                 transition={{ repeat: Infinity, duration: 1.5, ease: "linear" }}
-                className="w-8 h-full bg-[#00F0FF] shadow-[0_0_8px_#00F0FF]"
+                className="w-6 sm:w-8 h-full bg-[#00F0FF] shadow-[0_0_8px_#00F0FF]"
               />
             </div>
 
@@ -117,25 +117,25 @@ export function ServiceVisual({ type, isActive = true }: ServiceVisualProps) {
                   : "none",
               }}
               transition={{ repeat: Infinity, duration: 3 }}
-              className="flex flex-col items-center gap-1.5"
+              className="flex flex-col items-center gap-1.5 shrink-0"
             >
-              <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-[#141722] to-[#1A1E2C] border border-[#00F0FF]/60 flex items-center justify-center relative">
-                <div className="w-6 h-6 rounded-md bg-[#00F0FF]/15 border border-[#00F0FF] flex items-center justify-center">
-                  <div className="w-2 h-2 rounded-full bg-[#00F0FF] animate-ping" />
+              <div className="w-13 h-13 sm:w-16 sm:h-16 rounded-xl bg-gradient-to-br from-[#141722] to-[#1A1E2C] border border-[#00F0FF]/60 flex items-center justify-center relative">
+                <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-md bg-[#00F0FF]/15 border border-[#00F0FF] flex items-center justify-center">
+                  <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#00F0FF] animate-ping" />
                 </div>
                 <div className="absolute -top-1 -right-1 px-1 py-0.2 bg-[#00F0FF] text-black font-mono text-[7px] font-bold rounded">
                   v2.4
                 </div>
               </div>
-              <span className="font-mono text-[9px] text-[#00F0FF] font-semibold">CORE ENGINE</span>
+              <span className="font-mono text-[8px] sm:text-[9px] text-[#00F0FF] font-semibold">CORE ENGINE</span>
             </motion.div>
 
             {/* Connecting Pulse Line */}
-            <div className="relative w-16 h-[2px] bg-white/10 overflow-hidden">
+            <div className="relative flex-1 max-w-[4rem] min-w-[16px] h-[2px] bg-white/10 overflow-hidden">
               <motion.div
                 animate={{ x: ["-100%", "200%"] }}
                 transition={{ repeat: Infinity, duration: 1.5, delay: 0.75, ease: "linear" }}
-                className="w-8 h-full bg-[#00F0FF] shadow-[0_0_8px_#00F0FF]"
+                className="w-6 sm:w-8 h-full bg-[#00F0FF] shadow-[0_0_8px_#00F0FF]"
               />
             </div>
 
@@ -143,12 +143,12 @@ export function ServiceVisual({ type, isActive = true }: ServiceVisualProps) {
             <motion.div
               animate={{ scale: isActive ? [1, 1.05, 1] : 1 }}
               transition={{ repeat: Infinity, duration: 2.5, delay: 0.5 }}
-              className="flex flex-col items-center gap-1.5"
+              className="flex flex-col items-center gap-1.5 shrink-0"
             >
-              <div className="w-12 h-12 rounded-lg bg-[#141722] border border-white/15 flex items-center justify-center shadow-lg">
-                <span className="font-mono text-[11px] text-[#9DA3AE]">DATA</span>
+              <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-lg bg-[#141722] border border-white/15 flex items-center justify-center shadow-lg">
+                <span className="font-mono text-[10px] sm:text-[11px] text-[#9DA3AE]">DATA</span>
               </div>
-              <span className="font-mono text-[9px] text-white/50">REDIS/SQL</span>
+              <span className="font-mono text-[8px] sm:text-[9px] text-white/50">REDIS/SQL</span>
             </motion.div>
           </div>
         </div>

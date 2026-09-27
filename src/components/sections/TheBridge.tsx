@@ -134,9 +134,9 @@ export function TheBridge() {
       ref={sectionRef}
       className="relative w-full bg-[#08090C] border-t border-white/10"
     >
-      <div ref={triggerRef} className="relative w-full min-h-screen py-24 sm:py-32 overflow-hidden flex flex-col justify-between">
+      <div ref={triggerRef} className="relative w-full py-16 sm:py-24 lg:py-32 lg:min-h-screen overflow-hidden flex flex-col justify-between">
         {/* Section Header */}
-        <div className="max-w-7xl mx-auto px-6 sm:px-8 w-full mb-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 w-full mb-8 sm:mb-12">
           <SectionHeader
             indexBadge="03 / HOW WE WORK"
             tagline="THE TECHBRIDGEX JOURNEY"
@@ -147,48 +147,48 @@ export function TheBridge() {
         </div>
 
         {/* Horizontal Track for Desktop / Vertical Grid for Mobile */}
-        <div className="w-full relative px-6 sm:px-8 max-w-7xl mx-auto lg:max-w-none">
+        <div className="w-full relative px-4 sm:px-6 md:px-8 max-w-7xl mx-auto lg:max-w-none">
           <div
             ref={horizontalTrackRef}
-            className="flex flex-col lg:flex-row gap-6 lg:gap-8 will-change-transform lg:pl-12 lg:pr-24"
+            className="flex flex-col lg:flex-row gap-4 sm:gap-6 lg:gap-8 will-change-transform lg:pl-12 lg:pr-24"
           >
             {steps.map((step, index) => {
               const Icon = step.icon;
               return (
                 <div
                   key={index}
-                  className="w-full lg:w-[420px] lg:shrink-0 rounded-2xl bg-[#0E1017] border border-white/10 p-8 flex flex-col justify-between group hover:border-[#00F0FF]/50 transition-all duration-300 hover:shadow-[0_0_30px_rgba(0,240,255,0.08)] relative overflow-hidden"
+                  className="w-full lg:w-[420px] lg:shrink-0 rounded-2xl bg-[#0E1017] border border-white/10 p-5 sm:p-8 flex flex-col justify-between group hover:border-[#00F0FF]/50 transition-all duration-300 hover:shadow-[0_0_30px_rgba(0,240,255,0.08)] relative overflow-hidden"
                 >
                   {/* Glowing step water-mark */}
-                  <div className="absolute top-4 right-6 font-display font-black text-6xl text-white/[0.03] select-none group-hover:text-[#00F0FF]/10 transition-colors">
+                  <div className="absolute top-3 right-4 sm:top-4 sm:right-6 font-display font-black text-4xl sm:text-6xl text-white/[0.03] select-none group-hover:text-[#00F0FF]/10 transition-colors">
                     {step.number}
                   </div>
 
                   <div>
                     {/* Header */}
-                    <div className="flex items-center justify-between mb-6">
-                      <div className="w-12 h-12 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-[#00F0FF] group-hover:scale-105 group-hover:border-[#00F0FF]/40 transition-transform">
-                        <Icon className="w-6 h-6" />
+                    <div className="flex items-center justify-between mb-4 sm:mb-6">
+                      <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-[#00F0FF] group-hover:scale-105 group-hover:border-[#00F0FF]/40 transition-transform">
+                        <Icon className="w-5 h-5 sm:w-6 sm:h-6" />
                       </div>
-                      <span className="font-mono text-xs text-[#00F0FF] tracking-wider uppercase">
+                      <span className="font-mono text-[10px] sm:text-xs text-[#00F0FF] tracking-wider uppercase">
                         {step.phase}
                       </span>
                     </div>
 
-                    <h3 className="font-display text-2xl sm:text-3xl font-bold text-white mb-3 group-hover:text-[#00F0FF] transition-colors">
+                    <h3 className="font-display text-xl sm:text-2xl md:text-3xl font-bold text-white mb-2 sm:mb-3 group-hover:text-[#00F0FF] transition-colors">
                       {step.title}
                     </h3>
 
-                    <p className="text-sm sm:text-base text-[#9DA3AE] font-sans leading-relaxed mb-6">
+                    <p className="text-xs sm:text-sm md:text-base text-[#9DA3AE] font-sans leading-relaxed mb-4 sm:mb-6">
                       {step.description}
                     </p>
                   </div>
 
                   {/* Key Highlights Checklist */}
-                  <div className="pt-6 border-t border-white/10 space-y-2.5">
+                  <div className="pt-4 sm:pt-6 border-t border-white/10 space-y-2 sm:space-y-2.5">
                     {step.highlights.map((h, hIdx) => (
-                      <div key={hIdx} className="flex items-center gap-2.5 font-mono text-xs text-white/80">
-                        <CheckCircle2 className="w-4 h-4 text-[#00F0FF] shrink-0" />
+                      <div key={hIdx} className="flex items-center gap-2 sm:gap-2.5 font-mono text-[11px] sm:text-xs text-white/80">
+                        <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#00F0FF] shrink-0" />
                         <span>{h}</span>
                       </div>
                     ))}

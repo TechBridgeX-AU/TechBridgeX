@@ -56,7 +56,7 @@ export function WhyTechBridgeX() {
   return (
     <section
       id="why-us"
-      className="relative w-full py-28 sm:py-36 px-6 sm:px-8 bg-[#08090C] border-t border-white/10"
+      className="relative w-full py-16 sm:py-24 md:py-36 px-4 sm:px-6 md:px-8 bg-[#08090C] border-t border-white/10"
     >
       {/* Background Accent Radial */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#00F0FF]/[0.03] blur-[120px] rounded-full pointer-events-none" />
@@ -71,7 +71,7 @@ export function WhyTechBridgeX() {
         />
 
         {/* 3 Pillars Tri-Convergence Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 my-16">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 my-10 sm:my-16">
           {pillars.map((pillar, i) => {
             const Icon = pillar.icon;
             return (
@@ -79,28 +79,28 @@ export function WhyTechBridgeX() {
                 key={i}
                 whileHover={{ y: -6 }}
                 transition={{ duration: 0.3 }}
-                className="p-8 rounded-2xl bg-[#0E1017] border border-white/10 hover:border-[#00F0FF]/50 transition-all duration-300 relative group overflow-hidden"
+                className="p-6 sm:p-8 rounded-2xl bg-[#0E1017] border border-white/10 hover:border-[#00F0FF]/50 transition-all duration-300 relative group overflow-hidden"
               >
                 {/* Subtle top cyan line */}
                 <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#00F0FF]/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
 
-                <div className="w-12 h-12 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-[#00F0FF] mb-6">
-                  <Icon className="w-6 h-6" />
+                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-[#00F0FF] mb-4 sm:mb-6">
+                  <Icon className="w-5 h-5 sm:w-6 sm:h-6" />
                 </div>
 
-                <span className="font-mono text-xs text-[#00F0FF] tracking-wider uppercase block mb-2">
+                <span className="font-mono text-[11px] sm:text-xs text-[#00F0FF] tracking-wider uppercase block mb-1.5 sm:mb-2">
                   // PILLAR 0{i + 1}
                 </span>
 
-                <h3 className="font-display text-2xl font-bold text-white mb-2">
+                <h3 className="font-display text-xl sm:text-2xl font-bold text-white mb-1.5 sm:mb-2">
                   {pillar.title}
                 </h3>
 
-                <h4 className="font-sans text-sm text-[#00F0FF]/80 font-medium mb-4">
+                <h4 className="font-sans text-xs sm:text-sm text-[#00F0FF]/80 font-medium mb-3 sm:mb-4">
                   {pillar.subtitle}
                 </h4>
 
-                <p className="font-sans text-sm sm:text-base text-[#9DA3AE] leading-relaxed">
+                <p className="font-sans text-xs sm:text-sm md:text-base text-[#9DA3AE] leading-relaxed">
                   {pillar.description}
                 </p>
               </motion.div>
@@ -108,49 +108,85 @@ export function WhyTechBridgeX() {
           })}
         </div>
 
-        {/* Comparative Matrix Table */}
-        <div className="mt-20 rounded-2xl bg-[#0E1017] border border-white/10 p-6 sm:p-10 overflow-x-auto">
-          <div className="mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <span className="font-mono text-xs text-[#00F0FF] uppercase tracking-widest block mb-1">
-                // BENCHMARK COMPARISON
-              </span>
-              <h3 className="font-display text-2xl sm:text-3xl font-bold text-white">
-                How TechBridgeX Outperforms The Market
-              </h3>
-            </div>
+        {/* Comparative Matrix */}
+        <div className="mt-12 sm:mt-20 rounded-2xl sm:rounded-3xl bg-[#0E1017] border border-white/10 p-5 sm:p-8 md:p-10 overflow-hidden">
+          <div className="mb-6 sm:mb-8">
+            <span className="font-mono text-[10px] sm:text-xs text-[#00F0FF] uppercase tracking-widest block mb-1">
+              // BENCHMARK COMPARISON
+            </span>
+            <h3 className="font-display text-xl sm:text-2xl md:text-3xl font-bold text-white">
+              How TechBridgeX Outperforms The Market
+            </h3>
           </div>
 
-          <table className="w-full text-left border-collapse min-w-[600px]">
-            <thead>
-              <tr className="border-b border-white/10 text-xs font-mono text-[#9DA3AE]">
-                <th className="py-4 pr-6">DIMENSION</th>
-                <th className="py-4 px-6 text-red-400/80">TRADITIONAL AGENCIES</th>
-                <th className="py-4 pl-6 text-[#00F0FF]">TECHBRIDGEX ENGINEERING LAB</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-white/5 font-sans text-sm">
-              {comparison.map((row, idx) => (
-                <tr key={idx} className="hover:bg-white/[0.02] transition-colors">
-                  <td className="py-5 pr-6 font-mono text-xs text-white font-medium">
-                    {row.feature}
-                  </td>
-                  <td className="py-5 px-6 text-[#9DA3AE]">
-                    <div className="flex items-center gap-2">
-                      <X className="w-4 h-4 text-red-400/80 shrink-0" />
+          {/* Mobile Comparison Cards (Visible on < md screens) */}
+          <div className="md:hidden space-y-4">
+            {comparison.map((row, idx) => (
+              <div
+                key={idx}
+                className="p-4 rounded-xl bg-white/[0.02] border border-white/5 space-y-3"
+              >
+                <div className="font-mono text-xs text-white font-semibold flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#00F0FF]" />
+                  <span>{row.feature}</span>
+                </div>
+
+                <div className="space-y-2 text-xs">
+                  {/* Traditional */}
+                  <div className="p-2.5 rounded-lg bg-red-500/5 border border-red-500/15 flex items-start gap-2 text-[#9DA3AE]">
+                    <X className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
+                    <div>
+                      <span className="font-mono text-[10px] text-red-400/80 block uppercase">Traditional Agencies</span>
                       <span>{row.traditional}</span>
                     </div>
-                  </td>
-                  <td className="py-5 pl-6 text-[#F7F8F8] font-medium">
-                    <div className="flex items-center gap-2">
-                      <Check className="w-4 h-4 text-[#00F0FF] shrink-0" />
-                      <span className="text-white">{row.techbridgex}</span>
+                  </div>
+
+                  {/* TechBridgeX */}
+                  <div className="p-2.5 rounded-lg bg-[#00F0FF]/5 border border-[#00F0FF]/30 flex items-start gap-2 text-white">
+                    <Check className="w-4 h-4 text-[#00F0FF] shrink-0 mt-0.5" />
+                    <div>
+                      <span className="font-mono text-[10px] text-[#00F0FF] block uppercase font-bold">TechBridgeX Labs</span>
+                      <span>{row.techbridgex}</span>
                     </div>
-                  </td>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Desktop Table (Visible on md+ screens) */}
+          <div className="hidden md:block overflow-x-auto">
+            <table className="w-full text-left border-collapse">
+              <thead>
+                <tr className="border-b border-white/10 text-xs font-mono text-[#9DA3AE]">
+                  <th className="py-4 pr-6">DIMENSION</th>
+                  <th className="py-4 px-6 text-red-400/80">TRADITIONAL AGENCIES</th>
+                  <th className="py-4 pl-6 text-[#00F0FF]">TECHBRIDGEX ENGINEERING LAB</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody className="divide-y divide-white/5 font-sans text-sm">
+                {comparison.map((row, idx) => (
+                  <tr key={idx} className="hover:bg-white/[0.02] transition-colors">
+                    <td className="py-5 pr-6 font-mono text-xs text-white font-medium">
+                      {row.feature}
+                    </td>
+                    <td className="py-5 px-6 text-[#9DA3AE]">
+                      <div className="flex items-center gap-2">
+                        <X className="w-4 h-4 text-red-400/80 shrink-0" />
+                        <span>{row.traditional}</span>
+                      </div>
+                    </td>
+                    <td className="py-5 pl-6 text-[#F7F8F8] font-medium">
+                      <div className="flex items-center gap-2">
+                        <Check className="w-4 h-4 text-[#00F0FF] shrink-0" />
+                        <span className="text-white">{row.techbridgex}</span>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </section>

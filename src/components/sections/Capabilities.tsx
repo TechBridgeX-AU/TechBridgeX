@@ -81,7 +81,7 @@ export function Capabilities() {
   return (
     <section
       id="capabilities"
-      className="relative w-full py-28 sm:py-36 px-6 sm:px-8 bg-[#08090C] border-t border-white/10"
+      className="relative w-full py-16 sm:py-24 md:py-36 px-4 sm:px-6 md:px-8 bg-[#08090C] border-t border-white/10"
     >
       <div className="max-w-7xl mx-auto">
         <SectionHeader
@@ -93,7 +93,7 @@ export function Capabilities() {
         />
 
         {/* Expandable Capabilities Stack */}
-        <div className="divide-y divide-white/10 border-y border-white/10 mt-12">
+        <div className="divide-y divide-white/10 border-y border-white/10 mt-8 sm:mt-12">
           {capabilities.map((item) => {
             const isOpen = activeId === item.id;
 
@@ -107,30 +107,30 @@ export function Capabilities() {
                 data-cursor-label={isOpen ? "CLOSE" : "OPEN"}
               >
                 {/* Collapsed Row Header */}
-                <div className="py-8 sm:py-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-                  <div className="flex items-start md:items-center gap-6 sm:gap-10">
-                    <span className="font-mono text-sm sm:text-base text-[#00F0FF] font-semibold">
+                <div className="py-5 sm:py-8 md:py-10 flex items-start sm:items-center justify-between gap-4">
+                  <div className="flex items-start sm:items-center gap-3 sm:gap-6 md:gap-10">
+                    <span className="font-mono text-xs sm:text-base text-[#00F0FF] font-semibold mt-1 sm:mt-0">
                       {item.index}
                     </span>
                     <div>
-                      <h3 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold text-white group-hover:text-[#00F0FF] transition-colors">
+                      <h3 className="font-display text-lg xs:text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-white group-hover:text-[#00F0FF] transition-colors leading-tight">
                         {item.title}
                       </h3>
-                      <p className="font-sans text-sm sm:text-base text-[#9DA3AE] mt-1">
+                      <p className="font-sans text-xs sm:text-sm md:text-base text-[#9DA3AE] mt-1">
                         {item.subtitle}
                       </p>
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-4 self-end md:self-center">
+                  <div className="flex items-center shrink-0">
                     <div
-                      className={`w-10 h-10 rounded-full border flex items-center justify-center transition-all duration-300 ${
+                      className={`w-8 h-8 sm:w-10 sm:h-10 rounded-full border flex items-center justify-center transition-all duration-300 ${
                         isOpen
                           ? "bg-[#00F0FF] border-[#00F0FF] text-black rotate-45"
                           : "border-white/20 text-white group-hover:border-[#00F0FF] group-hover:text-[#00F0FF]"
                       }`}
                     >
-                      <ArrowUpRight className="w-5 h-5 transition-transform" />
+                      <ArrowUpRight className="w-4 h-4 sm:w-5 sm:h-5 transition-transform" />
                     </div>
                   </div>
                 </div>
@@ -145,10 +145,10 @@ export function Capabilities() {
                       transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
                       className="overflow-hidden"
                     >
-                      <div className="pb-12 pt-2 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center border-t border-white/5">
+                      <div className="pb-8 sm:pb-12 pt-2 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center border-t border-white/5">
                         {/* Description & Technical Specs */}
-                        <div className="lg:col-span-6 space-y-6">
-                          <p className="text-base sm:text-lg text-[#9DA3AE] leading-relaxed font-sans">
+                        <div className="lg:col-span-6 space-y-5 sm:space-y-6">
+                          <p className="text-sm sm:text-base md:text-lg text-[#9DA3AE] leading-relaxed font-sans">
                             {item.description}
                           </p>
 
