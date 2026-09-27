@@ -51,13 +51,13 @@ export function MagneticButton({
 
   const variantClasses = {
     primary:
-      "bg-gradient-to-r from-[#00F0FF] to-[#0070F3] text-black font-semibold shadow-[0_0_25px_rgba(0,240,255,0.4)] hover:shadow-[0_0_35px_rgba(0,240,255,0.7)] hover:brightness-110 border border-[#00F0FF]/60",
+      "bg-gradient-to-r from-[#FF5400] via-[#FF6A00] to-[#FFA040] text-black font-semibold shadow-[0_0_25px_rgba(255,106,0,0.4)] hover:shadow-[0_0_35px_rgba(255,106,0,0.7)] hover:brightness-110 border border-[#FF6A00]/60",
     secondary:
-      "bg-[#141722] text-[#F7F8F8] font-medium border border-white/10 hover:border-[#00F0FF]/50 hover:bg-[#1A1E2C] hover:text-white shadow-lg",
+      "bg-[#252A32] text-[#F4F5F7] font-medium border border-white/10 hover:border-[#FF6A00]/50 hover:bg-[#2E343E] hover:text-white shadow-lg",
     outline:
-      "bg-transparent text-[#F7F8F8] font-medium border border-white/20 hover:border-[#00F0FF] hover:text-[#00F0FF] hover:shadow-[0_0_20px_rgba(0,240,255,0.25)]",
+      "bg-transparent text-[#F4F5F7] font-medium border border-white/20 hover:border-[#FF6A00] hover:text-[#FF6A00] hover:shadow-[0_0_20px_rgba(255,106,0,0.25)]",
     ghost:
-      "bg-transparent text-[#9DA3AE] hover:text-[#00F0FF] hover:bg-white/[0.04]",
+      "bg-transparent text-[#A0A6B2] hover:text-[#FF6A00] hover:bg-white/[0.04]",
   };
 
   const content = (

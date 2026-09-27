@@ -24,7 +24,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = defaultMetadata;
 
 export const viewport: Viewport = {
-  themeColor: "#08090C",
+  themeColor: "#14171A",
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
@@ -49,7 +49,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-screen bg-[#08090C] text-[#F7F8F8] antialiased selection:bg-[#00F0FF]/30 selection:text-white relative">
+      <body className="min-h-screen bg-[#14171A] text-[#F4F5F7] antialiased selection:bg-[#FF6A00]/30 selection:text-white relative">
         <div className="noise-overlay" />
         {children}
       </body>

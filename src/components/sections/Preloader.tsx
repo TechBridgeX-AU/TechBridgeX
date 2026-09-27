@@ -23,7 +23,7 @@ export function Preloader({ onComplete }: { onComplete?: () => void }) {
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, y: -20 }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="fixed inset-0 z-[99999] bg-[#08090C] flex flex-col items-center justify-center pointer-events-none"
+          className="fixed inset-0 z-[99999] bg-[#14171A] flex flex-col items-center justify-center pointer-events-none"
         >
           {/* Central Geometric Convergence */}
           <div className="relative flex flex-col items-center gap-6">
@@ -32,7 +32,7 @@ export function Preloader({ onComplete }: { onComplete?: () => void }) {
               <motion.div
                 animate={{ rotate: 360 }}
                 transition={{ repeat: Infinity, duration: 2, ease: "linear" }}
-                className="absolute inset-0 rounded-full border border-dashed border-[#00F0FF]/40"
+                className="absolute inset-0 rounded-full border border-dashed border-[#FF6A00]/40"
               />
               <motion.div
                 animate={{ rotate: -360 }}
@@ -54,7 +54,7 @@ export function Preloader({ onComplete }: { onComplete?: () => void }) {
                   initial={{ opacity: 0, scale: 0.5 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.25, delay: 0.3 }}
-                  className="text-[#9DA3AE]"
+                  className="text-[#A0A6B2]"
                 >
                   ·B·
                 </motion.span>
@@ -62,7 +62,7 @@ export function Preloader({ onComplete }: { onComplete?: () => void }) {
                   initial={{ opacity: 0, scale: 0.5 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.25, delay: 0.5 }}
-                  className="text-[#00F0FF] glow-cyan"
+                  className="text-[#FF6A00] glow-orange"
                 >
                   X
                 </motion.span>
@@ -79,7 +79,7 @@ export function Preloader({ onComplete }: { onComplete?: () => void }) {
               <span className="font-display font-bold text-sm tracking-[0.25em] text-white">
                 TECHBRIDGEX
               </span>
-              <span className="font-mono text-[9px] text-[#00F0FF] tracking-widest uppercase">
+              <span className="font-mono text-[9px] text-[#FF6A00] tracking-widest uppercase">
                 ENGINEERING LABS AU
               </span>
             </motion.div>

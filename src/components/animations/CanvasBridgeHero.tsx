@@ -280,7 +280,7 @@ export function CanvasBridgeHero() {
           ctx.moveTo(n1.x, n1.y);
           ctx.lineTo(n2.x, n2.y);
           ctx.strokeStyle = conn.isBridgeLine
-            ? `rgba(0, 240, 255, ${lineAlpha})`
+            ? `rgba(255, 106, 0, ${lineAlpha})`
             : `rgba(255, 255, 255, ${lineAlpha})`;
           ctx.lineWidth = conn.isBridgeLine ? 1.2 : 0.7;
           ctx.stroke();
@@ -295,7 +295,7 @@ export function CanvasBridgeHero() {
 
             ctx.beginPath();
             ctx.arc(pulseX, pulseY, 1.4, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(0, 240, 255, ${lineAlpha * 1.8})`;
+            ctx.fillStyle = `rgba(255, 106, 0, ${lineAlpha * 1.8})`;
             ctx.fill();
           }
         }
@@ -311,11 +311,11 @@ export function CanvasBridgeHero() {
         ctx.arc(node.x, node.y, node.radius, 0, Math.PI * 2);
 
         if (node.isAnchor) {
-          ctx.fillStyle = `rgba(0, 240, 255, ${alpha})`;
-          ctx.shadowColor = "#00f0ff";
+          ctx.fillStyle = `rgba(255, 106, 0, ${alpha})`;
+          ctx.shadowColor = "#FF6A00";
           ctx.shadowBlur = 8;
         } else {
-          ctx.fillStyle = `rgba(247, 248, 248, ${alpha})`;
+          ctx.fillStyle = `rgba(244, 245, 247, ${alpha})`;
           ctx.shadowBlur = 0;
         }
 

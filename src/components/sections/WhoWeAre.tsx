@@ -22,10 +22,10 @@ export function WhoWeAre() {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         words,
-        { opacity: 0.18, color: "#525866" },
+        { opacity: 0.18, color: "#646C79" },
         {
           opacity: 1,
-          color: "#F7F8F8",
+          color: "#F4F5F7",
           stagger: 0.05,
           scrollTrigger: {
             trigger: containerRef.current,
@@ -65,10 +65,10 @@ export function WhoWeAre() {
     <section
       id="who-we-are"
       ref={containerRef}
-      className="relative w-full py-16 sm:py-24 md:py-36 px-4 sm:px-6 md:px-8 bg-[#08090C] border-t border-white/10"
+      className="relative w-full py-16 sm:py-24 md:py-36 px-4 sm:px-6 md:px-8 bg-[#14171A] border-t border-white/10"
     >
       {/* Laser connecting line down the center */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1px] h-16 sm:h-20 bg-gradient-to-b from-[#00F0FF] to-transparent pointer-events-none" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1px] h-16 sm:h-20 bg-gradient-to-b from-[#FF6A00] to-transparent pointer-events-none" />
 
       <div className="max-w-7xl mx-auto">
         <SectionHeader
@@ -99,13 +99,13 @@ export function WhoWeAre() {
             return (
               <div
                 key={i}
-                className="group relative p-6 sm:p-8 rounded-2xl bg-[#0E1017] border border-white/10 hover:border-[#00F0FF]/50 transition-all duration-300 hover:shadow-[0_0_30px_rgba(0,240,255,0.08)]"
+                className="group relative p-6 sm:p-8 rounded-2xl bg-[#1E2228] border border-white/10 hover:border-[#FF6A00]/50 transition-all duration-300 hover:shadow-[0_0_30px_rgba(255,106,0,0.1)]"
               >
-                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center mb-4 sm:mb-6 text-[#00F0FF] group-hover:scale-110 group-hover:border-[#00F0FF]/40 transition-transform duration-300">
+                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center mb-4 sm:mb-6 text-[#FF6A00] group-hover:scale-110 group-hover:border-[#FF6A00]/40 transition-transform duration-300">
                   <Icon className="w-5 h-5 sm:w-6 sm:h-6" />
                 </div>
 
-                <div className="font-mono text-[11px] sm:text-xs text-[#00F0FF] tracking-wider uppercase mb-1 sm:mb-2">
+                <div className="font-mono text-[11px] sm:text-xs text-[#FF6A00] tracking-wider uppercase mb-1 sm:mb-2">
                   {metric.label}
                 </div>
 
@@ -113,7 +113,7 @@ export function WhoWeAre() {
                   {metric.value}
                 </div>
 
-                <p className="text-xs sm:text-sm text-[#9DA3AE] font-sans leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#A0A6B2] font-sans leading-relaxed">
                   {metric.desc}
                 </p>
               </div>

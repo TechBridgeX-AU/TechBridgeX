@@ -81,7 +81,7 @@ export function Capabilities() {
   return (
     <section
       id="capabilities"
-      className="relative w-full py-16 sm:py-24 md:py-36 px-4 sm:px-6 md:px-8 bg-[#08090C] border-t border-white/10"
+      className="relative w-full py-16 sm:py-24 md:py-36 px-4 sm:px-6 md:px-8 bg-[#14171A] border-t border-white/10"
     >
       <div className="max-w-7xl mx-auto">
         <SectionHeader
@@ -109,14 +109,14 @@ export function Capabilities() {
                 {/* Collapsed Row Header */}
                 <div className="py-5 sm:py-8 md:py-10 flex items-start sm:items-center justify-between gap-4">
                   <div className="flex items-start sm:items-center gap-3 sm:gap-6 md:gap-10">
-                    <span className="font-mono text-xs sm:text-base text-[#00F0FF] font-semibold mt-1 sm:mt-0">
+                    <span className="font-mono text-xs sm:text-base text-[#FF6A00] font-semibold mt-1 sm:mt-0">
                       {item.index}
                     </span>
                     <div>
-                      <h3 className="font-display text-lg xs:text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-white group-hover:text-[#00F0FF] transition-colors leading-tight">
+                      <h3 className="font-display text-lg xs:text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-white group-hover:text-[#FF6A00] transition-colors leading-tight">
                         {item.title}
                       </h3>
-                      <p className="font-sans text-xs sm:text-sm md:text-base text-[#9DA3AE] mt-1">
+                      <p className="font-sans text-xs sm:text-sm md:text-base text-[#A0A6B2] mt-1">
                         {item.subtitle}
                       </p>
                     </div>
@@ -126,8 +126,8 @@ export function Capabilities() {
                     <div
                       className={`w-8 h-8 sm:w-10 sm:h-10 rounded-full border flex items-center justify-center transition-all duration-300 ${
                         isOpen
-                          ? "bg-[#00F0FF] border-[#00F0FF] text-black rotate-45"
-                          : "border-white/20 text-white group-hover:border-[#00F0FF] group-hover:text-[#00F0FF]"
+                          ? "bg-[#FF6A00] border-[#FF6A00] text-black rotate-45 shadow-[0_0_15px_rgba(255,106,0,0.4)]"
+                          : "border-white/20 text-white group-hover:border-[#FF6A00] group-hover:text-[#FF6A00]"
                       }`}
                     >
                       <ArrowUpRight className="w-4 h-4 sm:w-5 sm:h-5 transition-transform" />
@@ -148,20 +148,20 @@ export function Capabilities() {
                       <div className="pb-8 sm:pb-12 pt-2 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center border-t border-white/5">
                         {/* Description & Technical Specs */}
                         <div className="lg:col-span-6 space-y-5 sm:space-y-6">
-                          <p className="text-sm sm:text-base md:text-lg text-[#9DA3AE] leading-relaxed font-sans">
+                          <p className="text-sm sm:text-base md:text-lg text-[#A0A6B2] leading-relaxed font-sans">
                             {item.description}
                           </p>
 
                           {/* Technology Badges */}
                           <div className="space-y-2">
-                            <span className="font-mono text-xs text-[#00F0FF] uppercase tracking-wider block">
+                            <span className="font-mono text-xs text-[#FF6A00] uppercase tracking-wider block">
                               // TECHNOLOGIES & TOOLS
                             </span>
                             <div className="flex flex-wrap gap-2">
                               {item.tags.map((tag, tIdx) => (
                                 <span
                                   key={tIdx}
-                                  className="px-3 py-1 rounded-md bg-white/[0.04] border border-white/10 font-mono text-xs text-[#F7F8F8]"
+                                  className="px-3 py-1 rounded-md bg-white/[0.04] border border-white/10 font-mono text-xs text-[#F4F5F7]"
                                 >
                                   {tag}
                                 </span>
@@ -171,16 +171,16 @@ export function Capabilities() {
 
                           {/* Key Deliverables */}
                           <div className="space-y-2 pt-2">
-                            <span className="font-mono text-xs text-[#00F0FF] uppercase tracking-wider block">
+                            <span className="font-mono text-xs text-[#FF6A00] uppercase tracking-wider block">
                               // KEY DELIVERABLES
                             </span>
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                               {item.deliverables.map((deliv, dIdx) => (
                                 <div
                                   key={dIdx}
-                                  className="flex items-center gap-2 font-mono text-xs text-[#9DA3AE]"
+                                  className="flex items-center gap-2 font-mono text-xs text-[#A0A6B2]"
                                 >
-                                  <span className="w-1.5 h-1.5 rounded-full bg-[#00F0FF]" />
+                                  <span className="w-1.5 h-1.5 rounded-full bg-[#FF6A00]" />
                                   <span>{deliv}</span>
                                 </div>
                               ))}

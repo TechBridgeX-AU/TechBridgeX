@@ -27,7 +27,7 @@ export default function Home() {
 
       {/* Synchronized Lenis + GSAP Scroll Engine */}
       <SmoothScroll>
-        <div className="relative min-h-screen bg-[#08090C] text-[#F7F8F8] flex flex-col">
+        <div className="relative min-h-screen bg-[#14171A] text-[#F4F5F7] flex flex-col">
           {/* Floating Glassmorphism Navbar */}
           <Navbar />
 

@@ -20,9 +20,9 @@ export function Footer() {
   }, []);
 
   return (
-    <footer className="relative bg-[#08090C] border-t border-white/10 pt-16 sm:pt-20 pb-10 sm:pb-12 overflow-hidden">
+    <footer className="relative bg-[#14171A] border-t border-white/10 pt-16 sm:pt-20 pb-10 sm:pb-12 overflow-hidden">
       {/* Background Top Glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-24 bg-[#00F0FF]/[0.03] blur-3xl pointer-events-none" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-24 bg-[#FF6A00]/[0.04] blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8">
         {/* Top Grid */}
@@ -30,24 +30,24 @@ export function Footer() {
           {/* Brand Col */}
           <div className="md:col-span-6 space-y-4 sm:space-y-6">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-[#141722] to-[#1A1E2C] border border-[#00F0FF]/60 flex items-center justify-center shadow-[0_0_20px_rgba(0,240,255,0.2)]">
-                <span className="font-display font-black text-base sm:text-lg text-[#00F0FF] tracking-tighter">
+              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-[#252A32] to-[#2E343E] border border-[#FF6A00]/60 flex items-center justify-center shadow-[0_0_20px_rgba(255,106,0,0.25)]">
+                <span className="font-display font-black text-base sm:text-lg text-[#FF6A00] tracking-tighter">
                   TB<span className="text-white">X</span>
                 </span>
               </div>
               <span className="font-display font-bold text-xl sm:text-2xl tracking-tight text-white">
-                TechBridge<span className="text-[#00F0FF]">X</span>
+                TechBridge<span className="text-[#FF6A00]">X</span>
               </span>
             </div>
 
-            <p className="text-[#9DA3AE] text-sm sm:text-base max-w-md font-sans leading-relaxed">
+            <p className="text-[#A0A6B2] text-sm sm:text-base max-w-md font-sans leading-relaxed">
               We design, build and grow high-performance digital products, web platforms, and custom software for ambitious Australian & global enterprises.
             </p>
 
             {/* Live Australian Time & Status */}
             <div className="inline-flex items-center gap-2.5 sm:gap-3 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-white/[0.03] border border-white/10 max-w-full">
               <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse shrink-0" />
-              <span className="font-mono text-[11px] sm:text-xs text-[#9DA3AE] truncate">
+              <span className="font-mono text-[11px] sm:text-xs text-[#A0A6B2] truncate">
                 AUSTRALIA (AEST): <strong className="text-white font-semibold">{timeAEST}</strong>
               </span>
             </div>
@@ -55,32 +55,32 @@ export function Footer() {
 
           {/* Quick Navigation Links */}
           <div className="md:col-span-3 space-y-3 sm:space-y-4">
-            <h4 className="font-mono text-xs uppercase tracking-widest text-[#00F0FF]">
+            <h4 className="font-mono text-xs uppercase tracking-widest text-[#FF6A00]">
               // DIRECTORY
             </h4>
-            <ul className="space-y-2.5 font-mono text-xs text-[#9DA3AE]">
+            <ul className="space-y-2.5 font-mono text-xs text-[#A0A6B2]">
               <li>
-                <a href="#who-we-are" className="hover:text-white transition-colors flex items-center gap-1">
+                <a href="#who-we-are" className="hover:text-[#FF6A00] transition-colors flex items-center gap-1">
                   01 / WHO WE ARE
                 </a>
               </li>
               <li>
-                <a href="#capabilities" className="hover:text-white transition-colors flex items-center gap-1">
+                <a href="#capabilities" className="hover:text-[#FF6A00] transition-colors flex items-center gap-1">
                   02 / CAPABILITIES
                 </a>
               </li>
               <li>
-                <a href="#the-bridge" className="hover:text-white transition-colors flex items-center gap-1">
+                <a href="#the-bridge" className="hover:text-[#FF6A00] transition-colors flex items-center gap-1">
                   03 / THE BRIDGE PROCESS
                 </a>
               </li>
               <li>
-                <a href="#why-us" className="hover:text-white transition-colors flex items-center gap-1">
+                <a href="#why-us" className="hover:text-[#FF6A00] transition-colors flex items-center gap-1">
                   04 / WHY TECHBRIDGEX
                 </a>
               </li>
               <li>
-                <a href="#contact" className="hover:text-white transition-colors flex items-center gap-1">
+                <a href="#contact" className="hover:text-[#FF6A00] transition-colors flex items-center gap-1">
                   05 / START A PROJECT
                 </a>
               </li>
@@ -89,16 +89,16 @@ export function Footer() {
 
           {/* Studio Presence & Direct Contact */}
           <div className="md:col-span-3 space-y-3 sm:space-y-4">
-            <h4 className="font-mono text-xs uppercase tracking-widest text-[#00F0FF]">
+            <h4 className="font-mono text-xs uppercase tracking-widest text-[#FF6A00]">
               // STUDIO PRESENCE
             </h4>
-            <div className="space-y-2 text-xs font-mono text-[#9DA3AE]">
+            <div className="space-y-2 text-xs font-mono text-[#A0A6B2]">
               <p className="text-white font-medium">AUSTRALIA LABS</p>
               <p>Melbourne · Sydney · Brisbane · Perth</p>
               <p className="pt-2">
                 <a
                   href="mailto:hello@techbridgex.com.au"
-                  className="text-[#00F0FF] hover:underline inline-flex items-center gap-1 break-all"
+                  className="text-[#FF6A00] hover:underline inline-flex items-center gap-1 break-all"
                 >
                   hello@techbridgex.com.au <ArrowUpRight className="w-3 h-3 shrink-0" />
                 </a>
@@ -110,7 +110,7 @@ export function Footer() {
                 href="https://github.com"
                 target="_blank"
                 rel="noreferrer"
-                className="w-8 h-8 rounded-full bg-white/[0.04] border border-white/10 flex items-center justify-center text-[#9DA3AE] hover:text-[#00F0FF] hover:border-[#00F0FF]/40 transition-colors"
+                className="w-8 h-8 rounded-full bg-white/[0.04] border border-white/10 flex items-center justify-center text-[#A0A6B2] hover:text-[#FF6A00] hover:border-[#FF6A00]/40 transition-colors"
                 aria-label="GitHub"
               >
                 <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
@@ -121,7 +121,7 @@ export function Footer() {
                 href="https://linkedin.com"
                 target="_blank"
                 rel="noreferrer"
-                className="w-8 h-8 rounded-full bg-white/[0.04] border border-white/10 flex items-center justify-center text-[#9DA3AE] hover:text-[#00F0FF] hover:border-[#00F0FF]/40 transition-colors"
+                className="w-8 h-8 rounded-full bg-white/[0.04] border border-white/10 flex items-center justify-center text-[#A0A6B2] hover:text-[#FF6A00] hover:border-[#FF6A00]/40 transition-colors"
                 aria-label="LinkedIn"
               >
                 <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
@@ -132,7 +132,7 @@ export function Footer() {
                 href="https://x.com"
                 target="_blank"
                 rel="noreferrer"
-                className="w-8 h-8 rounded-full bg-white/[0.04] border border-white/10 flex items-center justify-center text-[#9DA3AE] hover:text-[#00F0FF] hover:border-[#00F0FF]/40 transition-colors"
+                className="w-8 h-8 rounded-full bg-white/[0.04] border border-white/10 flex items-center justify-center text-[#A0A6B2] hover:text-[#FF6A00] hover:border-[#FF6A00]/40 transition-colors"
                 aria-label="X / Twitter"
               >
                 <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
@@ -144,14 +144,14 @@ export function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-6 sm:pt-8 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 font-mono text-[10px] sm:text-[11px] text-[#525866] text-center sm:text-left">
+        <div className="pt-6 sm:pt-8 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 font-mono text-[10px] sm:text-[11px] text-[#646C79] text-center sm:text-left">
           <div>
             © {currentYear} TechBridgeX. All rights reserved. Built for Australian & Global Growth.
           </div>
           <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
-            <span className="hover:text-[#9DA3AE] cursor-pointer">Privacy Policy</span>
-            <span className="hover:text-[#9DA3AE] cursor-pointer">Terms of Service</span>
-            <span className="hover:text-[#9DA3AE] cursor-pointer">Security SLA</span>
+            <span className="hover:text-[#A0A6B2] cursor-pointer">Privacy Policy</span>
+            <span className="hover:text-[#A0A6B2] cursor-pointer">Terms of Service</span>
+            <span className="hover:text-[#A0A6B2] cursor-pointer">Security SLA</span>
           </div>
         </div>
       </div>

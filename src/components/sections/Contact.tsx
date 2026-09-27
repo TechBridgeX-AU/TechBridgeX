@@ -52,10 +52,10 @@ export function Contact() {
   return (
     <section
       id="contact"
-      className="relative w-full py-16 sm:py-24 md:py-36 px-4 sm:px-6 md:px-8 bg-[#08090C] border-t border-white/10"
+      className="relative w-full py-16 sm:py-24 md:py-36 px-4 sm:px-6 md:px-8 bg-[#14171A] border-t border-white/10"
     >
       {/* Background Radial Spotlight */}
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] bg-[#00F0FF]/[0.04] blur-[140px] pointer-events-none" />
+      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] bg-[#FF6A00]/[0.05] blur-[140px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto relative z-10">
         <SectionHeader
@@ -69,19 +69,19 @@ export function Contact() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 mt-8 sm:mt-12">
           {/* Studio Contact & Locations Sidebar */}
           <div className="lg:col-span-4 space-y-6 sm:space-y-8">
-            <div className="p-5 sm:p-8 rounded-2xl bg-[#0E1017] border border-white/10 space-y-6">
-              <span className="font-mono text-xs text-[#00F0FF] uppercase tracking-widest block">
+            <div className="p-5 sm:p-8 rounded-2xl bg-[#1E2228] border border-white/10 space-y-6">
+              <span className="font-mono text-xs text-[#FF6A00] uppercase tracking-widest block">
                 // DIRECT INQUIRIES
               </span>
 
-              <div className="space-y-4 font-mono text-xs text-[#9DA3AE]">
+              <div className="space-y-4 font-mono text-xs text-[#A0A6B2]">
                 <div className="flex items-start gap-3">
-                  <Mail className="w-4 h-4 text-[#00F0FF] shrink-0 mt-0.5" />
+                  <Mail className="w-4 h-4 text-[#FF6A00] shrink-0 mt-0.5" />
                   <div>
                     <span className="block text-white/50 text-[10px] sm:text-xs">EMAIL</span>
                     <a
                       href="mailto:hello@techbridgex.com.au"
-                      className="text-white hover:text-[#00F0FF] transition-colors break-all"
+                      className="text-white hover:text-[#FF6A00] transition-colors break-all"
                     >
                       hello@techbridgex.com.au
                     </a>
@@ -89,7 +89,7 @@ export function Contact() {
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <MapPin className="w-4 h-4 text-[#00F0FF] shrink-0 mt-0.5" />
+                  <MapPin className="w-4 h-4 text-[#FF6A00] shrink-0 mt-0.5" />
                   <div>
                     <span className="block text-white/50 text-[10px] sm:text-xs">STUDIO LOCATIONS</span>
                     <p className="text-white font-sans text-xs sm:text-sm">
@@ -107,7 +107,7 @@ export function Contact() {
                     ACCEPTING NEW CLIENTS
                   </span>
                 </div>
-                <p className="text-xs text-[#9DA3AE] font-sans mt-1">
+                <p className="text-xs text-[#A0A6B2] font-sans mt-1">
                   Sprint allocations open for upcoming development cycles.
                 </p>
               </div>
@@ -115,10 +115,10 @@ export function Contact() {
 
             {/* Quick Guarantee */}
             <div className="p-5 sm:p-6 rounded-2xl bg-white/[0.02] border border-white/5 space-y-2">
-              <span className="font-mono text-xs text-[#00F0FF] block">
+              <span className="font-mono text-xs text-[#FF6A00] block">
                 ✓ 100% IP & CODEBASE OWNERSHIP
               </span>
-              <p className="text-xs text-[#9DA3AE] font-sans leading-relaxed">
+              <p className="text-xs text-[#A0A6B2] font-sans leading-relaxed">
                 You retain complete, unrestricted ownership of all design assets, Git repositories, and cloud deployment pipelines.
               </p>
             </div>
@@ -126,7 +126,7 @@ export function Contact() {
 
           {/* Interactive Project Inception Form */}
           <div className="lg:col-span-8">
-            <div className="p-5 sm:p-8 md:p-12 rounded-2xl sm:rounded-3xl bg-[#0E1017] border border-white/10 shadow-2xl relative overflow-hidden">
+            <div className="p-5 sm:p-8 md:p-12 rounded-2xl sm:rounded-3xl bg-[#1E2228] border border-white/10 shadow-2xl relative overflow-hidden">
               <AnimatePresence mode="wait">
                 {!submitted ? (
                   <motion.form
@@ -139,7 +139,7 @@ export function Contact() {
                   >
                     {/* Step 1: Project Scope Multi-Pills */}
                     <div className="space-y-3">
-                      <label className="font-mono text-[11px] sm:text-xs uppercase tracking-wider text-[#9DA3AE] block">
+                      <label className="font-mono text-[11px] sm:text-xs uppercase tracking-wider text-[#A0A6B2] block">
                         01 // WHAT DO YOU NEED ASSISTANCE WITH? (SELECT ALL THAT APPLY)
                       </label>
                       <div className="flex flex-wrap gap-2 sm:gap-2.5">
@@ -152,8 +152,8 @@ export function Contact() {
                               onClick={() => toggleScope(scope)}
                               className={`px-3 py-1.5 sm:px-4 sm:py-2 rounded-full font-mono text-[11px] sm:text-xs transition-all duration-200 cursor-pointer ${
                                 isSelected
-                                  ? "bg-[#00F0FF] text-black font-semibold shadow-[0_0_15px_rgba(0,240,255,0.4)]"
-                                  : "bg-white/[0.04] text-[#9DA3AE] border border-white/10 hover:border-white/30 hover:text-white"
+                                  ? "bg-[#FF6A00] text-black font-semibold shadow-[0_0_15px_rgba(255,106,0,0.4)]"
+                                  : "bg-white/[0.04] text-[#A0A6B2] border border-white/10 hover:border-white/30 hover:text-white"
                               }`}
                             >
                               {isSelected ? `✓ ${scope}` : `+ ${scope}`}
@@ -165,7 +165,7 @@ export function Contact() {
 
                     {/* Step 2: Budget Range Pills */}
                     <div className="space-y-3">
-                      <label className="font-mono text-[11px] sm:text-xs uppercase tracking-wider text-[#9DA3AE] block">
+                      <label className="font-mono text-[11px] sm:text-xs uppercase tracking-wider text-[#A0A6B2] block">
                         02 // ESTIMATED BUDGET RANGE
                       </label>
                       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5">
@@ -178,8 +178,8 @@ export function Contact() {
                               onClick={() => setBudget(tier)}
                               className={`py-2 px-2.5 sm:py-2.5 sm:px-3 text-center rounded-xl font-mono text-[11px] sm:text-xs transition-all duration-200 cursor-pointer ${
                                 isSelected
-                                  ? "bg-[#00F0FF]/15 border border-[#00F0FF] text-[#00F0FF] font-bold shadow-[0_0_15px_rgba(0,240,255,0.2)]"
-                                  : "bg-white/[0.03] text-[#9DA3AE] border border-white/10 hover:border-white/20 hover:text-white"
+                                  ? "bg-[#FF6A00]/15 border border-[#FF6A00] text-[#FF6A00] font-bold shadow-[0_0_15px_rgba(255,106,0,0.25)]"
+                                  : "bg-white/[0.03] text-[#A0A6B2] border border-white/10 hover:border-white/20 hover:text-white"
                               }`}
                             >
                               {tier}
@@ -191,7 +191,7 @@ export function Contact() {
 
                     {/* Step 3: Contact Details */}
                     <div className="space-y-4">
-                      <label className="font-mono text-[11px] sm:text-xs uppercase tracking-wider text-[#9DA3AE] block">
+                      <label className="font-mono text-[11px] sm:text-xs uppercase tracking-wider text-[#A0A6B2] block">
                         03 // YOUR CONTACT DETAILS
                       </label>
 
@@ -203,7 +203,7 @@ export function Contact() {
                             placeholder="Your Name *"
                             value={formData.name}
                             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                            className="w-full px-4 py-3 sm:px-5 sm:py-3.5 rounded-xl bg-white/[0.03] border border-white/10 text-white placeholder-white/30 text-base sm:text-sm focus:outline-none focus:border-[#00F0FF] focus:ring-1 focus:ring-[#00F0FF] transition-colors"
+                            className="w-full px-4 py-3 sm:px-5 sm:py-3.5 rounded-xl bg-white/[0.03] border border-white/10 text-white placeholder-white/30 text-base sm:text-sm focus:outline-none focus:border-[#FF6A00] focus:ring-1 focus:ring-[#FF6A00] transition-colors"
                           />
                         </div>
 
@@ -214,7 +214,7 @@ export function Contact() {
                             placeholder="Work Email *"
                             value={formData.email}
                             onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                            className="w-full px-4 py-3 sm:px-5 sm:py-3.5 rounded-xl bg-white/[0.03] border border-white/10 text-white placeholder-white/30 text-base sm:text-sm focus:outline-none focus:border-[#00F0FF] focus:ring-1 focus:ring-[#00F0FF] transition-colors"
+                            className="w-full px-4 py-3 sm:px-5 sm:py-3.5 rounded-xl bg-white/[0.03] border border-white/10 text-white placeholder-white/30 text-base sm:text-sm focus:outline-none focus:border-[#FF6A00] focus:ring-1 focus:ring-[#FF6A00] transition-colors"
                           />
                         </div>
                       </div>
@@ -225,7 +225,7 @@ export function Contact() {
                           placeholder="Company / Organization Name"
                           value={formData.company}
                           onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                          className="w-full px-4 py-3 sm:px-5 sm:py-3.5 rounded-xl bg-white/[0.03] border border-white/10 text-white placeholder-white/30 text-base sm:text-sm focus:outline-none focus:border-[#00F0FF] focus:ring-1 focus:ring-[#00F0FF] transition-colors"
+                          className="w-full px-4 py-3 sm:px-5 sm:py-3.5 rounded-xl bg-white/[0.03] border border-white/10 text-white placeholder-white/30 text-base sm:text-sm focus:outline-none focus:border-[#FF6A00] focus:ring-1 focus:ring-[#FF6A00] transition-colors"
                         />
                       </div>
 
@@ -235,14 +235,14 @@ export function Contact() {
                           placeholder="Briefly describe your project, technical vision, or timeline..."
                           value={formData.message}
                           onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                          className="w-full px-4 py-3 sm:px-5 sm:py-3.5 rounded-xl bg-white/[0.03] border border-white/10 text-white placeholder-white/30 text-base sm:text-sm focus:outline-none focus:border-[#00F0FF] focus:ring-1 focus:ring-[#00F0FF] transition-colors resize-none"
+                          className="w-full px-4 py-3 sm:px-5 sm:py-3.5 rounded-xl bg-white/[0.03] border border-white/10 text-white placeholder-white/30 text-base sm:text-sm focus:outline-none focus:border-[#FF6A00] focus:ring-1 focus:ring-[#FF6A00] transition-colors resize-none"
                         />
                       </div>
                     </div>
 
                     {/* Submit Button */}
                     <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
-                      <div className="font-mono text-[10px] sm:text-xs text-[#525866] text-center sm:text-left">
+                      <div className="font-mono text-[10px] sm:text-xs text-[#646C79] text-center sm:text-left">
                         🔒 256-BIT ENCRYPTED TRANSMISSION
                       </div>
 
@@ -263,18 +263,18 @@ export function Contact() {
                     animate={{ opacity: 1, scale: 1 }}
                     className="py-16 text-center space-y-6"
                   >
-                    <div className="w-16 h-16 rounded-full bg-[#00F0FF]/15 border-2 border-[#00F0FF] flex items-center justify-center mx-auto text-[#00F0FF]">
+                    <div className="w-16 h-16 rounded-full bg-[#FF6A00]/15 border-2 border-[#FF6A00] flex items-center justify-center mx-auto text-[#FF6A00]">
                       <CheckCircle2 className="w-8 h-8" />
                     </div>
 
                     <div className="space-y-2">
-                      <span className="font-mono text-xs text-[#00F0FF] tracking-widest uppercase">
+                      <span className="font-mono text-xs text-[#FF6A00] tracking-widest uppercase">
                         // TRANSMISSION CONFIRMED
                       </span>
                       <h3 className="font-display text-3xl sm:text-4xl font-bold text-white">
                         Brief Received, {formData.name || "Partner"}!
                       </h3>
-                      <p className="text-[#9DA3AE] text-base max-w-lg mx-auto font-sans">
+                      <p className="text-[#A0A6B2] text-base max-w-lg mx-auto font-sans">
                         Our lead technical architects are reviewing your specifications. Expect a detailed initial roadmap to arrive at <span className="text-white font-medium">{formData.email}</span> shortly.
                       </p>
                     </div>
@@ -286,7 +286,7 @@ export function Contact() {
                           setSubmitted(false);
                           setFormData({ name: "", email: "", company: "", message: "" });
                         }}
-                        className="font-mono text-xs text-[#00F0FF] hover:underline"
+                        className="font-mono text-xs text-[#FF6A00] hover:underline"
                       >
                         ← Submit another inquiry
                       </button>

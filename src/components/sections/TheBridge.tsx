@@ -132,7 +132,7 @@ export function TheBridge() {
     <section
       id="the-bridge"
       ref={sectionRef}
-      className="relative w-full bg-[#08090C] border-t border-white/10"
+      className="relative w-full bg-[#14171A] border-t border-white/10"
     >
       <div ref={triggerRef} className="relative w-full py-16 sm:py-24 lg:py-32 lg:min-h-screen overflow-hidden flex flex-col justify-between">
         {/* Section Header */}
@@ -157,29 +157,29 @@ export function TheBridge() {
               return (
                 <div
                   key={index}
-                  className="w-full lg:w-[420px] lg:shrink-0 rounded-2xl bg-[#0E1017] border border-white/10 p-5 sm:p-8 flex flex-col justify-between group hover:border-[#00F0FF]/50 transition-all duration-300 hover:shadow-[0_0_30px_rgba(0,240,255,0.08)] relative overflow-hidden"
+                  className="w-full lg:w-[420px] lg:shrink-0 rounded-2xl bg-[#1E2228] border border-white/10 p-5 sm:p-8 flex flex-col justify-between group hover:border-[#FF6A00]/50 transition-all duration-300 hover:shadow-[0_0_30px_rgba(255,106,0,0.1)] relative overflow-hidden"
                 >
                   {/* Glowing step water-mark */}
-                  <div className="absolute top-3 right-4 sm:top-4 sm:right-6 font-display font-black text-4xl sm:text-6xl text-white/[0.03] select-none group-hover:text-[#00F0FF]/10 transition-colors">
+                  <div className="absolute top-3 right-4 sm:top-4 sm:right-6 font-display font-black text-4xl sm:text-6xl text-white/[0.03] select-none group-hover:text-[#FF6A00]/10 transition-colors">
                     {step.number}
                   </div>
 
                   <div>
                     {/* Header */}
                     <div className="flex items-center justify-between mb-4 sm:mb-6">
-                      <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-[#00F0FF] group-hover:scale-105 group-hover:border-[#00F0FF]/40 transition-transform">
+                      <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-[#FF6A00] group-hover:scale-105 group-hover:border-[#FF6A00]/40 transition-transform">
                         <Icon className="w-5 h-5 sm:w-6 sm:h-6" />
                       </div>
-                      <span className="font-mono text-[10px] sm:text-xs text-[#00F0FF] tracking-wider uppercase">
+                      <span className="font-mono text-[10px] sm:text-xs text-[#FF6A00] tracking-wider uppercase">
                         {step.phase}
                       </span>
                     </div>
 
-                    <h3 className="font-display text-xl sm:text-2xl md:text-3xl font-bold text-white mb-2 sm:mb-3 group-hover:text-[#00F0FF] transition-colors">
+                    <h3 className="font-display text-xl sm:text-2xl md:text-3xl font-bold text-white mb-2 sm:mb-3 group-hover:text-[#FF6A00] transition-colors">
                       {step.title}
                     </h3>
 
-                    <p className="text-xs sm:text-sm md:text-base text-[#9DA3AE] font-sans leading-relaxed mb-4 sm:mb-6">
+                    <p className="text-xs sm:text-sm md:text-base text-[#A0A6B2] font-sans leading-relaxed mb-4 sm:mb-6">
                       {step.description}
                     </p>
                   </div>
@@ -188,7 +188,7 @@ export function TheBridge() {
                   <div className="pt-4 sm:pt-6 border-t border-white/10 space-y-2 sm:space-y-2.5">
                     {step.highlights.map((h, hIdx) => (
                       <div key={hIdx} className="flex items-center gap-2 sm:gap-2.5 font-mono text-[11px] sm:text-xs text-white/80">
-                        <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#00F0FF] shrink-0" />
+                        <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#FF6A00] shrink-0" />
                         <span>{h}</span>
                       </div>
                     ))}
@@ -200,9 +200,9 @@ export function TheBridge() {
         </div>
 
         {/* Desktop Drag / Scroll Tip */}
-        <div className="hidden lg:flex items-center justify-between max-w-7xl mx-auto px-6 sm:px-8 w-full pt-12 text-xs font-mono text-[#525866]">
+        <div className="hidden lg:flex items-center justify-between max-w-7xl mx-auto px-6 sm:px-8 w-full pt-12 text-xs font-mono text-[#646C79]">
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-[#00F0FF] animate-ping" />
+            <span className="w-2 h-2 rounded-full bg-[#FF6A00] animate-ping" />
             <span>SCROLL DOWN TO PROGRESS ALONG THE BRIDGE</span>
           </div>
           <span>STEP 01 ────► STEP 05</span>

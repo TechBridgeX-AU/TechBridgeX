@@ -75,9 +75,9 @@ export function CustomCursor() {
           transition={{ duration: 0.18, ease: "easeOut" }}
           className={`flex items-center justify-center backdrop-blur-[3px] transition-all duration-200 select-none ${
             cursorLabel
-              ? "h-8 px-3.5 rounded-full bg-[#00F0FF] border border-[#00F0FF] shadow-[0_0_20px_rgba(0,240,255,0.45)] whitespace-nowrap"
+              ? "h-8 px-3.5 rounded-full bg-[#FF6A00] border border-[#FF6A00] shadow-[0_0_20px_rgba(255,106,0,0.5)] whitespace-nowrap"
               : isHoveringLink
-              ? "w-11 h-11 rounded-full bg-[#00F0FF]/15 border border-[#00F0FF]"
+              ? "w-11 h-11 rounded-full bg-[#FF6A00]/15 border border-[#FF6A00]"
               : "w-8 h-8 rounded-full bg-white/[0.04] border border-white/20"
           }`}
         >
@@ -102,7 +102,7 @@ export function CustomCursor() {
             opacity: cursorLabel ? 0 : 1,
             scale: isHoveringLink ? 0.5 : 1,
           }}
-          className="w-1.5 h-1.5 rounded-full bg-[#00F0FF] shadow-[0_0_8px_#00F0FF]"
+          className="w-1.5 h-1.5 rounded-full bg-[#FF6A00] shadow-[0_0_8px_#FF6A00]"
         />
       </motion.div>
     </>

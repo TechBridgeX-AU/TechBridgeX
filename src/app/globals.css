@@ -2,22 +2,27 @@
 
 @layer base {
   :root {
-    /* Obsidian & Studio Theme Palette */
-    --bg-base: #08090c;
-    --bg-surface: #0e1017;
-    --bg-card: #141722;
-    --bg-card-hover: #1a1e2c;
+    /* Graphite Gray & Dark Orange Studio Theme Palette */
+    --bg-base: #14171A;
+    --bg-surface: #1E2228;
+    --bg-card: #252A32;
+    --bg-card-hover: #2E343E;
 
-    --text-primary: #f7f8f8;
-    --text-secondary: #9da3ae;
-    --text-tertiary: #525866;
+    --text-primary: #F4F5F7;
+    --text-secondary: #A0A6B2;
+    --text-tertiary: #646C79;
 
-    --accent-cyan: #00f0ff;
-    --accent-glow: rgba(0, 240, 255, 0.22);
-    --accent-blue: #0070f3;
+    --accent-orange: #FF6A00;
+    --accent-dark-orange: #E65100;
+    --accent-amber: #FFA040;
+    --accent-glow: rgba(255, 106, 0, 0.25);
 
-    --border-subtle: rgba(255, 255, 255, 0.08);
-    --border-hover: rgba(0, 240, 255, 0.4);
+    /* Aliases for compatibility */
+    --accent-cyan: #FF6A00;
+    --accent-blue: #E65100;
+
+    --border-subtle: rgba(255, 255, 255, 0.09);
+    --border-hover: rgba(255, 106, 0, 0.45);
 
     --font-display: var(--font-space-grotesk), "Space Grotesk", sans-serif;
     --font-sans: var(--font-plus-jakarta), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
@@ -48,7 +53,7 @@
   }
 
   ::selection {
-    background-color: rgba(0, 240, 255, 0.25);
+    background-color: rgba(255, 106, 0, 0.35);
     color: #ffffff;
   }
 
@@ -59,16 +64,16 @@
   }
 
   ::-webkit-scrollbar-track {
-    background: #08090c;
+    background: #14171A;
   }
 
   ::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.18);
     border-radius: 9999px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: var(--accent-cyan);
+    background: var(--accent-orange);
   }
 }
 
@@ -89,28 +94,28 @@
 .bg-tech-grid {
   background-size: 40px 40px;
   background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
 }
 
 .bg-tech-grid-dense {
   background-size: 20px 20px;
   background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
 }
 
 .bg-radial-gradient {
-  background: radial-gradient(circle at 50% 0%, rgba(0, 240, 255, 0.12) 0%, transparent 70%);
+  background: radial-gradient(circle at 50% 0%, rgba(255, 106, 0, 0.14) 0%, transparent 70%);
 }
 
 .bg-radial-vignette {
-  background: radial-gradient(ellipse at center, transparent 40%, rgba(8, 9, 12, 0.85) 100%);
+  background: radial-gradient(ellipse at center, transparent 40%, rgba(20, 23, 26, 0.9) 100%);
 }
 
 /* Glassmorphism Classes */
 .glass-panel {
-  background: rgba(14, 16, 23, 0.7);
+  background: rgba(30, 34, 40, 0.75);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--border-subtle);
@@ -118,22 +123,25 @@
 
 .glass-panel-hover:hover {
   border-color: var(--border-hover);
-  background: rgba(20, 23, 34, 0.85);
-  box-shadow: 0 0 25px rgba(0, 240, 255, 0.08);
+  background: rgba(37, 42, 50, 0.88);
+  box-shadow: 0 0 25px rgba(255, 106, 0, 0.1);
 }
 
 /* Glow & Beam Effects */
+.glow-orange,
 .glow-cyan {
-  text-shadow: 0 0 24px rgba(0, 240, 255, 0.6), 0 0 48px rgba(0, 240, 255, 0.3);
+  text-shadow: 0 0 24px rgba(255, 106, 0, 0.6), 0 0 48px rgba(255, 106, 0, 0.3);
 }
 
+.box-glow-orange,
 .box-glow-cyan {
-  box-shadow: 0 0 30px rgba(0, 240, 255, 0.15), inset 0 0 15px rgba(0, 240, 255, 0.05);
+  box-shadow: 0 0 30px rgba(255, 106, 0, 0.18), inset 0 0 15px rgba(255, 106, 0, 0.06);
 }
 
+.border-glow-orange,
 .border-glow-cyan {
-  border-color: var(--accent-cyan);
-  box-shadow: 0 0 20px rgba(0, 240, 255, 0.25);
+  border-color: var(--accent-orange);
+  box-shadow: 0 0 20px rgba(255, 106, 0, 0.3);
 }
 
 /* Animation Keyframes & Classes */
