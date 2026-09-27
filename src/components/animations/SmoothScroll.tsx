@@ -25,6 +25,7 @@ export function SmoothScroll({ children }: SmoothScrollProps) {
       smoothWheel: true,
       wheelMultiplier: 1.05,
       touchMultiplier: 1.8,
+      autoRaf: false,
     });
     lenisRef.current = lenis;
 
@@ -39,13 +40,19 @@ export function SmoothScroll({ children }: SmoothScrollProps) {
     gsap.ticker.add(updateTicker);
     gsap.ticker.lagSmoothing(0);
 
-    // Refresh ScrollTrigger when everything is loaded
+    // Refresh ScrollTrigger after initial mount and on window resize
+    const handleResize = () => {
+      ScrollTrigger.refresh();
+    };
+    window.addEventListener("resize", handleResize);
+
     const timer = setTimeout(() => {
       ScrollTrigger.refresh();
     }, 500);
 
     return () => {
       clearTimeout(timer);
+      window.removeEventListener("resize", handleResize);
       gsap.ticker.remove(updateTicker);
       lenis.destroy();
       ScrollTrigger.getAll().forEach((t) => t.kill());

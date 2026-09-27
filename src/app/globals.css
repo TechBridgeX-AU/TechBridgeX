@@ -42,12 +42,13 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+    width: 100%;
   }
 
   body {
     background-color: var(--bg-base);
     color: var(--text-primary);
-    overflow-x: hidden;
+    width: 100%;
     min-height: 100vh;
     position: relative;
   }

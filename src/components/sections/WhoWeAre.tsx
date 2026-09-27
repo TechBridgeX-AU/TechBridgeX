@@ -65,7 +65,7 @@ export function WhoWeAre() {
     <section
       id="who-we-are"
       ref={containerRef}
-      className="relative w-full py-16 sm:py-24 md:py-36 px-4 sm:px-6 md:px-8 bg-[#14171A] border-t border-white/10"
+      className="relative w-full py-16 sm:py-24 md:py-36 px-4 sm:px-6 md:px-8 bg-[#14171A] border-t border-white/10 overflow-hidden"
     >
       {/* Laser connecting line down the center */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1px] h-16 sm:h-20 bg-gradient-to-b from-[#FF6A00] to-transparent pointer-events-none" />

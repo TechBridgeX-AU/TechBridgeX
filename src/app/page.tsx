@@ -20,7 +20,16 @@ export default function Home() {
   return (
     <>
       {/* 1.2s Rapid Geometric Initial Preloader */}
-      <Preloader onComplete={() => setPreloaderDone(true)} />
+      <Preloader
+        onComplete={() => {
+          setPreloaderDone(true);
+          if (typeof window !== "undefined") {
+            import("gsap/ScrollTrigger").then(({ ScrollTrigger }) => {
+              ScrollTrigger.refresh();
+            });
+          }
+        }}
+      />
 
       {/* Desktop Dynamic Custom Cursor */}
       <CustomCursor />

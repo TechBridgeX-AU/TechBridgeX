@@ -56,7 +56,7 @@ export function WhyTechBridgeX() {
   return (
     <section
       id="why-us"
-      className="relative w-full py-16 sm:py-24 md:py-36 px-4 sm:px-6 md:px-8 bg-[#14171A] border-t border-white/10"
+      className="relative w-full py-16 sm:py-24 md:py-36 px-4 sm:px-6 md:px-8 bg-[#14171A] border-t border-white/10 overflow-hidden"
     >
       {/* Background Accent Radial */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#FF6A00]/[0.04] blur-[120px] rounded-full pointer-events-none" />

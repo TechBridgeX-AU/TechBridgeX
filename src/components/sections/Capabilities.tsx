@@ -81,7 +81,7 @@ export function Capabilities() {
   return (
     <section
       id="capabilities"
-      className="relative w-full py-16 sm:py-24 md:py-36 px-4 sm:px-6 md:px-8 bg-[#14171A] border-t border-white/10"
+      className="relative w-full py-16 sm:py-24 md:py-36 px-4 sm:px-6 md:px-8 bg-[#14171A] border-t border-white/10 overflow-hidden"
     >
       <div className="max-w-7xl mx-auto">
         <SectionHeader
