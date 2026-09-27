@@ -70,23 +70,19 @@ export function CustomCursor() {
       >
         <motion.div
           animate={{
-            width: cursorLabel ? 80 : isHoveringLink ? 48 : 32,
-            height: cursorLabel ? 32 : isHoveringLink ? 48 : 32,
-            borderRadius: cursorLabel ? "9999px" : "50%",
-            backgroundColor: cursorLabel
-              ? "rgba(0, 240, 255, 0.9)"
-              : isHoveringLink
-              ? "rgba(0, 240, 255, 0.12)"
-              : "rgba(255, 255, 255, 0.05)",
-            borderColor: cursorLabel || isHoveringLink ? "#00F0FF" : "rgba(255, 255, 255, 0.25)",
-            borderWidth: "1px",
-            scale: isHoveringLink && !cursorLabel ? 1.2 : 1,
+            scale: isHoveringLink && !cursorLabel ? 1.15 : 1,
           }}
-          transition={{ duration: 0.2, ease: "easeOut" }}
-          className="flex items-center justify-center backdrop-blur-[2px] transition-colors"
+          transition={{ duration: 0.18, ease: "easeOut" }}
+          className={`flex items-center justify-center backdrop-blur-[3px] transition-all duration-200 select-none ${
+            cursorLabel
+              ? "h-8 px-3.5 rounded-full bg-[#00F0FF] border border-[#00F0FF] shadow-[0_0_20px_rgba(0,240,255,0.45)] whitespace-nowrap"
+              : isHoveringLink
+              ? "w-11 h-11 rounded-full bg-[#00F0FF]/15 border border-[#00F0FF]"
+              : "w-8 h-8 rounded-full bg-white/[0.04] border border-white/20"
+          }`}
         >
           {cursorLabel && (
-            <span className="font-mono text-[10px] font-bold text-black uppercase tracking-wider px-2 select-none">
+            <span className="font-mono text-[10px] font-bold text-black uppercase tracking-wider whitespace-nowrap">
               {cursorLabel}
             </span>
           )}

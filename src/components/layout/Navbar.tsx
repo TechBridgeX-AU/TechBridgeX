@@ -82,7 +82,7 @@ export function Navbar() {
                   className={`relative px-4 py-1.5 rounded-full font-mono text-xs tracking-wider transition-colors duration-200 ${
                     isActive ? "text-[#00F0FF]" : "text-[#9DA3AE] hover:text-white"
                   }`}
-                  data-cursor-label="NAV"
+                  data-cursor-label={link.label.toUpperCase()}
                 >
                   {isActive && (
                     <motion.div
