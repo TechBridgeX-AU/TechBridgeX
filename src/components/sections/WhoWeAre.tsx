@@ -11,7 +11,7 @@ export function WhoWeAre() {
   const textRef = useRef<HTMLParagraphElement | null>(null);
 
   const statement =
-    "We connect technology, creativity and growth. We are not just another digital agency; we are an Australian creative engineering lab partnering with visionary businesses to build scalable digital engines, bulletproof custom software, and market-dominating web platforms.";
+    "We connect technology, creativity and growth. We are not just another digital agency; we are a global creative engineering lab partnering with visionary enterprises worldwide — across America, Canada, Australia, and beyond — to build scalable digital engines, bulletproof custom software, and market-dominating web platforms.";
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);

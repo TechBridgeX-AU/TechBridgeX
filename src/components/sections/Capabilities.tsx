@@ -89,7 +89,7 @@ export function Capabilities() {
           tagline="WHAT WE DO"
           title="Everything you need to build &"
           highlight="Scale Digitally"
-          description="A complete multi-disciplinary engineering suite designed to take ambitious Australian ideas from raw concept to market leadership."
+          description="A complete multi-disciplinary engineering suite designed to take ambitious ideas from across the US, Canada, Australia, and worldwide to global market leadership."
         />
 
         {/* Expandable Capabilities Stack */}

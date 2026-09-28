@@ -1,23 +1,37 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { formatTimeAEST } from "@/lib/utils";
-import { ArrowUpRight } from "lucide-react";
+import { getGlobalHubTimes, type WorldClockTime } from "@/lib/utils";
+import { ArrowUpRight, Globe2 } from "lucide-react";
 
 export function Footer() {
-  const [timeAEST, setTimeAEST] = useState<string>("00:00:00 AEST");
+  const [hubTimes, setHubTimes] = useState<WorldClockTime[]>([]);
+  const [activeHubIndex, setActiveHubIndex] = useState<number>(0);
   const [currentYear, setCurrentYear] = useState<number>(2026);
 
   useEffect(() => {
-    setTimeAEST(formatTimeAEST());
+    setHubTimes(getGlobalHubTimes());
     setCurrentYear(new Date().getFullYear());
 
-    const interval = setInterval(() => {
-      setTimeAEST(formatTimeAEST());
+    const clockInterval = setInterval(() => {
+      setHubTimes(getGlobalHubTimes());
     }, 1000);
 
-    return () => clearInterval(interval);
+    const rotationInterval = setInterval(() => {
+      setActiveHubIndex((prev) => (prev + 1) % 4);
+    }, 3500);
+
+    return () => {
+      clearInterval(clockInterval);
+      clearInterval(rotationInterval);
+    };
   }, []);
+
+  const activeHub = hubTimes[activeHubIndex] || {
+    hub: "WORLDWIDE",
+    code: "UTC",
+    time: "00:00:00",
+  };
 
   return (
     <footer className="relative bg-[#14171A] border-t border-white/10 pt-16 sm:pt-20 pb-10 sm:pb-12 overflow-hidden">
@@ -41,15 +55,37 @@ export function Footer() {
             </div>
 
             <p className="text-[#A0A6B2] text-sm sm:text-base max-w-md font-sans leading-relaxed">
-              We design, build and grow high-performance digital products, web platforms, and custom software for ambitious Australian & global enterprises.
+              We design, build and grow high-performance digital products, web platforms, and custom software for ambitious enterprises across America, Canada, Australia, and worldwide.
             </p>
 
-            {/* Live Australian Time & Status */}
-            <div className="inline-flex items-center gap-2.5 sm:gap-3 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-white/[0.03] border border-white/10 max-w-full">
-              <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse shrink-0" />
-              <span className="font-mono text-[11px] sm:text-xs text-[#A0A6B2] truncate">
-                AUSTRALIA (AEST): <strong className="text-white font-semibold">{timeAEST}</strong>
-              </span>
+            {/* Live Synchronized Global Clocks Bar */}
+            <div className="space-y-2.5">
+              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-white/[0.03] border border-white/10 max-w-full">
+                <Globe2 className="w-3.5 h-3.5 text-[#FF6A00] shrink-0 animate-spin-slow" />
+                <span className="font-mono text-[11px] sm:text-xs text-[#A0A6B2]">
+                  {activeHub.hub} ({activeHub.code}):{" "}
+                  <strong className="text-white font-semibold">{activeHub.time}</strong>
+                </span>
+                <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse ml-1" />
+              </div>
+
+              {/* Multi-region pills */}
+              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                {hubTimes.map((h, idx) => (
+                  <button
+                    key={h.hub}
+                    type="button"
+                    onClick={() => setActiveHubIndex(idx)}
+                    className={`px-2.5 py-1 rounded-md font-mono text-[10px] sm:text-[11px] transition-all cursor-pointer ${
+                      activeHubIndex === idx
+                        ? "bg-[#FF6A00]/20 border border-[#FF6A00] text-[#FF6A00] font-semibold"
+                        : "bg-white/[0.02] border border-white/5 text-white/50 hover:text-white"
+                    }`}
+                  >
+                    {h.hub.slice(0, 3)} {h.time}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
 
@@ -90,17 +126,17 @@ export function Footer() {
           {/* Studio Presence & Direct Contact */}
           <div className="md:col-span-3 space-y-3 sm:space-y-4">
             <h4 className="font-mono text-xs uppercase tracking-widest text-[#FF6A00]">
-              // STUDIO PRESENCE
+              // GLOBAL PRESENCE
             </h4>
             <div className="space-y-2 text-xs font-mono text-[#A0A6B2]">
-              <p className="text-white font-medium">AUSTRALIA LABS</p>
-              <p>Melbourne · Sydney · Brisbane · Perth</p>
+              <p className="text-white font-medium">WORLDWIDE LABS & CLIENTS</p>
+              <p>United States · Canada · Australia · UK · Worldwide</p>
               <p className="pt-2">
                 <a
-                  href="mailto:hello@techbridgex.com.au"
+                  href="mailto:autechbridgex@gmail.com"
                   className="text-[#FF6A00] hover:underline inline-flex items-center gap-1 break-all"
                 >
-                  hello@techbridgex.com.au <ArrowUpRight className="w-3 h-3 shrink-0" />
+                  autechbridgex@gmail.com <ArrowUpRight className="w-3 h-3 shrink-0" />
                 </a>
               </p>
             </div>
@@ -146,7 +182,7 @@ export function Footer() {
         {/* Bottom Bar */}
         <div className="pt-6 sm:pt-8 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 font-mono text-[10px] sm:text-[11px] text-[#646C79] text-center sm:text-left">
           <div>
-            © {currentYear} TechBridgeX. All rights reserved. Built for Australian & Global Growth.
+            © {currentYear} TechBridgeX. All rights reserved. Built for Worldwide Digital Growth.
           </div>
           <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
             <span className="hover:text-[#A0A6B2] cursor-pointer">Privacy Policy</span>

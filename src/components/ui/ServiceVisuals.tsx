@@ -21,7 +21,7 @@ export function ServiceVisual({ type, isActive = true }: ServiceVisualProps) {
               <div className="w-2.5 h-2.5 rounded-full bg-green-500/60" />
             </div>
             <div className="font-mono text-[10px] text-white/40 px-3 py-0.5 rounded bg-white/[0.03]">
-              techbridgex.com.au/engine
+              techbridgex.com/engine
             </div>
             <div className="w-4 h-4 rounded border border-white/20 flex items-center justify-center">
               <div className="w-1.5 h-1.5 bg-[#FF6A00] rounded-full animate-ping" />

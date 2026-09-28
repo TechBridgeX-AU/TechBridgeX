@@ -33,9 +33,7 @@ export function Hero() {
           className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 max-w-full"
         >
           <span className="w-2 h-2 rounded-full bg-[#FF6A00] animate-pulse shrink-0" />
-          <span className="text-white font-medium">AUSTRALIA</span>
-          <span className="text-white/30">/</span>
-          <span className="text-[#A0A6B2] truncate">MELBOURNE · SYDNEY · BRISBANE · PERTH</span>
+          <span className="text-white font-medium tracking-wide">WORLDWIDE LABS</span>
         </motion.div>
 
         <motion.div
@@ -45,7 +43,7 @@ export function Hero() {
           className="hidden md:inline-flex items-center gap-2 text-white/50"
         >
           <Sparkles className="w-3.5 h-3.5 text-[#FF6A00]" />
-          <span>TECHBRIDGEX CREATIVE ENGINEERING LAB</span>
+          <span>TECHBRIDGEX GLOBAL CREATIVE ENGINEERING LAB</span>
         </motion.div>
       </div>
 
@@ -91,7 +89,7 @@ export function Hero() {
             transition={{ duration: 0.8, delay: 1 }}
             className="text-base sm:text-lg md:text-2xl text-[#A0A6B2] max-w-2xl font-sans font-normal leading-relaxed pt-1 sm:pt-2"
           >
-            We bridge ideas, world-class design, custom software engineering, and revenue growth for ambitious Australian enterprises.
+            We bridge ideas, world-class design, custom software engineering, and revenue growth for ambitious enterprises worldwide — across America, Canada, Australia, and beyond.
           </motion.p>
 
           {/* Action CTAs */}

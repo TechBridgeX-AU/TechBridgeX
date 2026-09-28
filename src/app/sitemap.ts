@@ -1,7 +1,7 @@
 import { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://techbridgex.com.au";
+  const baseUrl = "https://techbridgex.com";
   const currentDate = new Date();
 
   return [

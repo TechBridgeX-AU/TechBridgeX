@@ -8,7 +8,7 @@ import { ArrowUpRight, CheckCircle2, Mail, MapPin, Send } from "lucide-react";
 
 export function Contact() {
   const [selectedScopes, setSelectedScopes] = useState<string[]>(["Web Application"]);
-  const [budget, setBudget] = useState<string>("$25k - $50k AUD");
+  const [budget, setBudget] = useState<string>("$25k - $50k USD");
   const [submitted, setSubmitted] = useState<boolean>(false);
   const [formData, setFormData] = useState({
     name: "",
@@ -27,10 +27,10 @@ export function Contact() {
   ];
 
   const budgetTiers = [
-    "<$10k AUD",
-    "$10k - $25k AUD",
-    "$25k - $50k AUD",
-    "$50k+ AUD",
+    "< $15k USD",
+    "$15k - $35k USD",
+    "$35k - $75k USD",
+    "$75k+ USD",
   ];
 
   const toggleScope = (scope: string) => {
@@ -63,7 +63,7 @@ export function Contact() {
           tagline="LET'S BUILD"
           title="Have an idea? Let's engineer"
           highlight="What Comes Next"
-          description="Tell us about your technical goals, product requirements, or business objectives. We typically respond with a strategic architecture estimate within 12 business hours."
+          description="Tell us about your technical goals, product requirements, or business objectives. We partner with enterprises across America, Canada, Australia, and worldwide — typically responding within 12 business hours."
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 mt-8 sm:mt-12">
@@ -71,19 +71,19 @@ export function Contact() {
           <div className="lg:col-span-4 space-y-6 sm:space-y-8">
             <div className="p-5 sm:p-8 rounded-2xl bg-[#1E2228] border border-white/10 space-y-6">
               <span className="font-mono text-xs text-[#FF6A00] uppercase tracking-widest block">
-                // DIRECT INQUIRIES
+                // WORLDWIDE REACH
               </span>
 
               <div className="space-y-4 font-mono text-xs text-[#A0A6B2]">
                 <div className="flex items-start gap-3">
                   <Mail className="w-4 h-4 text-[#FF6A00] shrink-0 mt-0.5" />
                   <div>
-                    <span className="block text-white/50 text-[10px] sm:text-xs">EMAIL</span>
+                    <span className="block text-white/50 text-[10px] sm:text-xs">GLOBAL INQUIRIES</span>
                     <a
-                      href="mailto:hello@techbridgex.com.au"
+                      href="mailto:autechbridgex@gmail.com"
                       className="text-white hover:text-[#FF6A00] transition-colors break-all"
                     >
-                      hello@techbridgex.com.au
+                      autechbridgex@gmail.com
                     </a>
                   </div>
                 </div>
@@ -91,9 +91,9 @@ export function Contact() {
                 <div className="flex items-start gap-3">
                   <MapPin className="w-4 h-4 text-[#FF6A00] shrink-0 mt-0.5" />
                   <div>
-                    <span className="block text-white/50 text-[10px] sm:text-xs">STUDIO LOCATIONS</span>
+                    <span className="block text-white/50 text-[10px] sm:text-xs">CLIENT COVERAGE</span>
                     <p className="text-white font-sans text-xs sm:text-sm">
-                      Melbourne · Sydney · Brisbane · Perth
+                      United States · Canada · Australia · United Kingdom · Worldwide
                     </p>
                   </div>
                 </div>
@@ -104,11 +104,11 @@ export function Contact() {
                 <div className="flex items-center gap-2.5">
                   <span className="w-2.5 h-2.5 rounded-full bg-green-400 animate-pulse shrink-0" />
                   <span className="font-mono text-[11px] sm:text-xs text-white">
-                    ACCEPTING NEW CLIENTS
+                    ACCEPTING GLOBAL CLIENTS
                   </span>
                 </div>
                 <p className="text-xs text-[#A0A6B2] font-sans mt-1">
-                  Sprint allocations open for upcoming development cycles.
+                  Sprint allocations open for worldwide development cycles across all timezones.
                 </p>
               </div>
             </div>

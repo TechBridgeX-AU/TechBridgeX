@@ -178,7 +178,7 @@ export function Navbar() {
                   // NAVIGATION
                 </span>
                 <span className="font-mono text-[10px] text-white/40">
-                  MELBOURNE · SYDNEY
+                  GLOBAL // WORLDWIDE LABS
                 </span>
               </div>
 
@@ -227,15 +227,15 @@ export function Navbar() {
                 <div className="flex items-center gap-2 text-white">
                   <Mail className="w-3.5 h-3.5 text-[#FF6A00] shrink-0" />
                   <a
-                    href="mailto:hello@techbridgex.com.au"
+                    href="mailto:autechbridgex@gmail.com"
                     className="text-[#FF6A00] hover:underline"
                   >
-                    hello@techbridgex.com.au
+                    autechbridgex@gmail.com
                   </a>
                 </div>
                 <div className="flex items-center gap-2 text-white/60">
                   <MapPin className="w-3.5 h-3.5 text-[#FF6A00] shrink-0" />
-                  <span>Melbourne · Sydney · Brisbane · Perth</span>
+                  <span>Worldwide Labs // Global Operations</span>
                 </div>
               </div>
             </div>

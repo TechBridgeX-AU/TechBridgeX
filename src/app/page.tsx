@@ -64,7 +64,7 @@ export default function Home() {
             <Contact />
           </main>
 
-          {/* Minimalist Studio Footer with Real-Time AEST Clock */}
+          {/* Minimalist Studio Footer with Real-Time Multi-Region World Clocks */}
           <Footer />
         </div>
       </SmoothScroll>

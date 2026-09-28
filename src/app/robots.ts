@@ -9,7 +9,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/api/", "/_next/"],
       },
     ],
-    sitemap: "https://techbridgex.com.au/sitemap.xml",
-    host: "https://techbridgex.com.au",
+    sitemap: "https://techbridgex.com/sitemap.xml",
+    host: "https://techbridgex.com",
   };
 }

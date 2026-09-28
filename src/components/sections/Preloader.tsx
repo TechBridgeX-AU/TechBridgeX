@@ -80,7 +80,7 @@ export function Preloader({ onComplete }: { onComplete?: () => void }) {
                 TECHBRIDGEX
               </span>
               <span className="font-mono text-[9px] text-[#FF6A00] tracking-widest uppercase">
-                ENGINEERING LABS AU
+                GLOBAL CREATIVE ENGINEERING LABS
               </span>
             </motion.div>
           </div>
