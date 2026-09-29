@@ -80,10 +80,10 @@ export function Contact() {
                   <div>
                     <span className="block text-white/50 text-[10px] sm:text-xs">GLOBAL INQUIRIES</span>
                     <a
-                      href="mailto:autechbridgex@gmail.com"
+                      href="mailto:info@techbridgex.com.au"
                       className="text-white hover:text-[#FF6A00] transition-colors break-all"
                     >
-                      autechbridgex@gmail.com
+                      info@techbridgex.com.au
                     </a>
                   </div>
                 </div>

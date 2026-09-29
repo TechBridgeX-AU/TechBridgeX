@@ -133,10 +133,10 @@ export function Footer() {
               <p>United States · Canada · Australia · UK · Worldwide</p>
               <p className="pt-2">
                 <a
-                  href="mailto:autechbridgex@gmail.com"
+                  href="mailto:info@techbridgex.com.au"
                   className="text-[#FF6A00] hover:underline inline-flex items-center gap-1 break-all"
                 >
-                  autechbridgex@gmail.com <ArrowUpRight className="w-3 h-3 shrink-0" />
+                  info@techbridgex.com.au <ArrowUpRight className="w-3 h-3 shrink-0" />
                 </a>
               </p>
             </div>

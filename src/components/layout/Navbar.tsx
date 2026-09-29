@@ -227,10 +227,10 @@ export function Navbar() {
                 <div className="flex items-center gap-2 text-white">
                   <Mail className="w-3.5 h-3.5 text-[#FF6A00] shrink-0" />
                   <a
-                    href="mailto:autechbridgex@gmail.com"
+                    href="mailto:info@techbridgex.com.au"
                     className="text-[#FF6A00] hover:underline"
                   >
-                    autechbridgex@gmail.com
+                    info@techbridgex.com.au
                   </a>
                 </div>
                 <div className="flex items-center gap-2 text-white/60">

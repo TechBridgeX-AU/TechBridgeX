@@ -26,7 +26,7 @@ export const siteConfig = {
   publisher: "TechBridgeX",
   locale: "en_US",
   locations: ["United States", "Canada", "Australia", "United Kingdom", "Worldwide"],
-  email: "autechbridgex@gmail.com",
+  email: "info@techbridgex.com.au",
 };
 
 export const defaultMetadata: Metadata = {
