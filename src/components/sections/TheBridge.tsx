@@ -127,7 +127,7 @@ export function TheBridge() {
     if (!section || !pinWrapper || !track) return;
 
     const ctx = gsap.context(() => {
-      const tween = gsap.to(track, {
+      gsap.to(track, {
         x: () => -getScrollDistance(),
         ease: "none",
         scrollTrigger: {

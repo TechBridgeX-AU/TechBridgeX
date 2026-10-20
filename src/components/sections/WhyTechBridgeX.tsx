@@ -1,7 +1,4 @@
-"use client";
-
 import React from "react";
-import { motion } from "framer-motion";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Check, X, Layers, Cpu, TrendingUp } from "lucide-react";
 
@@ -75,11 +72,9 @@ export function WhyTechBridgeX() {
           {pillars.map((pillar, i) => {
             const Icon = pillar.icon;
             return (
-              <motion.div
+              <div
                 key={i}
-                whileHover={{ y: -6 }}
-                transition={{ duration: 0.3 }}
-                className="p-6 sm:p-8 rounded-2xl bg-[#1E2228] border border-white/10 hover:border-[#FF6A00]/50 transition-all duration-300 relative group overflow-hidden hover:shadow-[0_0_30px_rgba(255,106,0,0.1)]"
+                className="p-6 sm:p-8 rounded-2xl bg-[#1E2228] border border-white/10 hover:border-[#FF6A00]/50 hover:-translate-y-1.5 transition-all duration-300 relative group overflow-hidden hover:shadow-[0_0_30px_rgba(255,106,0,0.1)]"
               >
                 {/* Subtle top orange line */}
                 <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#FF6A00]/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -89,7 +84,7 @@ export function WhyTechBridgeX() {
                 </div>
 
                 <span className="font-mono text-[11px] sm:text-xs text-[#FF6A00] tracking-wider uppercase block mb-1.5 sm:mb-2">
-                  // PILLAR 0{i + 1}
+                  {"// PILLAR 0"}{i + 1}
                 </span>
 
                 <h3 className="font-display text-xl sm:text-2xl font-bold text-white mb-1.5 sm:mb-2">
@@ -103,7 +98,7 @@ export function WhyTechBridgeX() {
                 <p className="font-sans text-xs sm:text-sm md:text-base text-[#A0A6B2] leading-relaxed">
                   {pillar.description}
                 </p>
-              </motion.div>
+              </div>
             );
           })}
         </div>
@@ -112,7 +107,7 @@ export function WhyTechBridgeX() {
         <div className="mt-12 sm:mt-20 rounded-2xl sm:rounded-3xl bg-[#1E2228] border border-white/10 p-5 sm:p-8 md:p-10 overflow-hidden">
           <div className="mb-6 sm:mb-8">
             <span className="font-mono text-[10px] sm:text-xs text-[#FF6A00] uppercase tracking-widest block mb-1">
-              // BENCHMARK COMPARISON
+              {"// BENCHMARK COMPARISON"}
             </span>
             <h3 className="font-display text-xl sm:text-2xl md:text-3xl font-bold text-white">
               How TechBridgeX Outperforms The Market

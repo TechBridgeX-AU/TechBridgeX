@@ -66,7 +66,7 @@ export function Navbar() {
     { label: "Why Us", href: "#why-us", id: "why-us" },
   ];
 
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+  const handleNavClick = () => {
     setMobileMenuOpen(false);
   };
 
@@ -175,7 +175,7 @@ export function Navbar() {
               <div className="flex items-center justify-between pb-3 border-b border-white/10">
                 <span className="font-mono text-xs text-[#FF6A00] tracking-widest uppercase flex items-center gap-1.5">
                   <Sparkles className="w-3 h-3 text-[#FF6A00]" />
-                  // NAVIGATION
+                  {"// NAVIGATION"}
                 </span>
                 <span className="font-mono text-[10px] text-white/40">
                   GLOBAL // WORLDWIDE LABS
@@ -189,7 +189,7 @@ export function Navbar() {
                     <motion.a
                       key={link.id}
                       href={link.href}
-                      onClick={(e) => handleNavClick(e, link.href)}
+                      onClick={handleNavClick}
                       initial={{ x: -20, opacity: 0 }}
                       animate={{ x: 0, opacity: 1 }}
                       transition={{ delay: i * 0.05 + 0.05 }}

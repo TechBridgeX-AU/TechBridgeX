@@ -1,37 +1,29 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
 export function useMediaQuery(query: string): boolean {
-  const [matches, setMatches] = useState<boolean>(false);
-
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-
+  const subscribe = (callback: () => void) => {
+    if (typeof window === "undefined") return () => {};
     const mediaQueryList = window.matchMedia(query);
-    setMatches(mediaQueryList.matches);
-
-    const documentChangeHandler = (e: MediaQueryListEvent) => {
-      setMatches(e.matches);
-    };
-
     try {
-      mediaQueryList.addEventListener("change", documentChangeHandler);
+      mediaQueryList.addEventListener("change", callback);
+      return () => mediaQueryList.removeEventListener("change", callback);
     } catch {
       // Fallback for older browsers
-      mediaQueryList.addListener(documentChangeHandler);
+      mediaQueryList.addListener(callback);
+      return () => mediaQueryList.removeListener(callback);
     }
+  };
 
-    return () => {
-      try {
-        mediaQueryList.removeEventListener("change", documentChangeHandler);
-      } catch {
-        mediaQueryList.removeListener(documentChangeHandler);
-      }
-    };
-  }, [query]);
+  const getSnapshot = () => {
+    if (typeof window === "undefined") return false;
+    return window.matchMedia(query).matches;
+  };
 
-  return matches;
+  const getServerSnapshot = () => false;
+
+  return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 }
 
 export function useResponsive() {

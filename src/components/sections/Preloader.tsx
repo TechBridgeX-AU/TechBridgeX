@@ -11,6 +11,13 @@ export function Preloader({ onComplete }: { onComplete?: () => void }) {
     const timer = setTimeout(() => {
       setVisible(false);
       onComplete?.();
+      if (typeof window !== "undefined") {
+        import("gsap/ScrollTrigger")
+          .then(({ ScrollTrigger }) => {
+            ScrollTrigger.refresh();
+          })
+          .catch(() => {});
+      }
     }, 1200);
 
     return () => clearTimeout(timer);

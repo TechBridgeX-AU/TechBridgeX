@@ -166,12 +166,44 @@
   }
 }
 
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .animate-pulse-slow {
   animation: pulseSlow 4s ease-in-out infinite;
 }
 
 .animate-scanline {
   animation: scanline 8s linear infinite;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Capabilities Accordion Smooth Grid Transition (Content always in DOM for crawlers) */
+.capabilities-drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+  opacity: 0;
+}
+
+.capabilities-drawer[data-state="open"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.capabilities-drawer-inner {
+  overflow: hidden;
 }
 
 /* Noise Texture Overlay */

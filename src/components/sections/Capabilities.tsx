@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { ServiceVisual } from "@/components/ui/ServiceVisuals";
 import { ArrowUpRight } from "lucide-react";
@@ -105,6 +104,15 @@ export function Capabilities() {
                   isOpen ? "bg-white/[0.02]" : "hover:bg-white/[0.01]"
                 }`}
                 data-cursor-label={isOpen ? "CLOSE" : "OPEN"}
+                role="button"
+                tabIndex={0}
+                aria-expanded={isOpen}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setActiveId(isOpen ? "" : item.id);
+                  }
+                }}
               >
                 {/* Collapsed Row Header */}
                 <div className="py-5 sm:py-8 md:py-10 flex items-start sm:items-center justify-between gap-4">
@@ -135,67 +143,63 @@ export function Capabilities() {
                   </div>
                 </div>
 
-                {/* Expanded Content Drawer */}
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                      className="overflow-hidden"
-                    >
-                      <div className="pb-8 sm:pb-12 pt-2 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center border-t border-white/5">
-                        {/* Description & Technical Specs */}
-                        <div className="lg:col-span-6 space-y-5 sm:space-y-6">
-                          <p className="text-sm sm:text-base md:text-lg text-[#A0A6B2] leading-relaxed font-sans">
-                            {item.description}
-                          </p>
+                {/* Expanded Content Drawer - Server-rendered and accessible in DOM for crawlability */}
+                <div
+                  className="capabilities-drawer"
+                  data-state={isOpen ? "open" : "closed"}
+                  aria-hidden={!isOpen}
+                >
+                  <div className="capabilities-drawer-inner">
+                    <div className="pb-8 sm:pb-12 pt-2 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center border-t border-white/5">
+                      {/* Description & Technical Specs */}
+                      <div className="lg:col-span-6 space-y-5 sm:space-y-6">
+                        <p className="text-sm sm:text-base md:text-lg text-[#A0A6B2] leading-relaxed font-sans">
+                          {item.description}
+                        </p>
 
-                          {/* Technology Badges */}
-                          <div className="space-y-2">
-                            <span className="font-mono text-xs text-[#FF6A00] uppercase tracking-wider block">
-                              // TECHNOLOGIES & TOOLS
-                            </span>
-                            <div className="flex flex-wrap gap-2">
-                              {item.tags.map((tag, tIdx) => (
-                                <span
-                                  key={tIdx}
-                                  className="px-3 py-1 rounded-md bg-white/[0.04] border border-white/10 font-mono text-xs text-[#F4F5F7]"
-                                >
-                                  {tag}
-                                </span>
-                              ))}
-                            </div>
-                          </div>
-
-                          {/* Key Deliverables */}
-                          <div className="space-y-2 pt-2">
-                            <span className="font-mono text-xs text-[#FF6A00] uppercase tracking-wider block">
-                              // KEY DELIVERABLES
-                            </span>
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                              {item.deliverables.map((deliv, dIdx) => (
-                                <div
-                                  key={dIdx}
-                                  className="flex items-center gap-2 font-mono text-xs text-[#A0A6B2]"
-                                >
-                                  <span className="w-1.5 h-1.5 rounded-full bg-[#FF6A00]" />
-                                  <span>{deliv}</span>
-                                </div>
-                              ))}
-                            </div>
+                        {/* Technology Badges */}
+                        <div className="space-y-2">
+                          <span className="font-mono text-xs text-[#FF6A00] uppercase tracking-wider block">
+                            {"// TECHNOLOGIES & TOOLS"}
+                          </span>
+                          <div className="flex flex-wrap gap-2">
+                            {item.tags.map((tag, tIdx) => (
+                              <span
+                                key={tIdx}
+                                className="px-3 py-1 rounded-md bg-white/[0.04] border border-white/10 font-mono text-xs text-[#F4F5F7]"
+                              >
+                                {tag}
+                              </span>
+                            ))}
                           </div>
                         </div>
 
-                        {/* Interactive Dynamic Schematic Preview */}
-                        <div className="lg:col-span-6 w-full h-full min-h-[240px]">
-                          <ServiceVisual type={item.visualType} isActive={isOpen} />
+                        {/* Key Deliverables */}
+                        <div className="space-y-2 pt-2">
+                          <span className="font-mono text-xs text-[#FF6A00] uppercase tracking-wider block">
+                            {"// KEY DELIVERABLES"}
+                          </span>
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            {item.deliverables.map((deliv, dIdx) => (
+                              <div
+                                key={dIdx}
+                                className="flex items-center gap-2 font-mono text-xs text-[#A0A6B2]"
+                              >
+                                <span className="w-1.5 h-1.5 rounded-full bg-[#FF6A00]" />
+                                <span>{deliv}</span>
+                              </div>
+                            ))}
+                          </div>
                         </div>
                       </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+
+                      {/* Interactive Dynamic Schematic Preview */}
+                      <div className="lg:col-span-6 w-full h-full min-h-[240px]">
+                        <ServiceVisual type={item.visualType} isActive={isOpen} />
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
             );
           })}

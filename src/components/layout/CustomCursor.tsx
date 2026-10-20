@@ -1,12 +1,14 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useSyncExternalStore } from "react";
 import { motion, useSpring } from "framer-motion";
 import { useResponsive } from "@/hooks/useMediaQuery";
 
+const emptySubscribe = () => () => {};
+
 export function CustomCursor() {
   const { isTouch } = useResponsive();
-  const [mounted, setMounted] = useState(false);
+  const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
   const [cursorLabel, setCursorLabel] = useState<string | null>(null);
   const [isHoveringLink, setIsHoveringLink] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
@@ -20,8 +22,6 @@ export function CustomCursor() {
   const dotY = useSpring(-100, dotConfig);
 
   useEffect(() => {
-    setMounted(true);
-
     const handleMouseMove = (e: MouseEvent) => {
       setIsVisible(true);
       cursorX.set(e.clientX);

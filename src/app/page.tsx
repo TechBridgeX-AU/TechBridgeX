@@ -1,6 +1,4 @@
-"use client";
-
-import React, { useState } from "react";
+import React from "react";
 import { SmoothScroll } from "@/components/animations/SmoothScroll";
 import { Preloader } from "@/components/sections/Preloader";
 import { CustomCursor } from "@/components/layout/CustomCursor";
@@ -13,23 +11,24 @@ import { WhyTechBridgeX } from "@/components/sections/WhyTechBridgeX";
 import { StatementMarquee } from "@/components/sections/StatementMarquee";
 import { Contact } from "@/components/sections/Contact";
 import { Footer } from "@/components/layout/Footer";
+import { jsonLdWebPage, jsonLdServices, jsonLdFaq } from "@/lib/metadata";
 
 export default function Home() {
-  const [preloaderDone, setPreloaderDone] = useState(false);
-
   return (
     <>
-      {/* 1.2s Rapid Geometric Initial Preloader */}
-      <Preloader
-        onComplete={() => {
-          setPreloaderDone(true);
-          if (typeof window !== "undefined") {
-            import("gsap/ScrollTrigger").then(({ ScrollTrigger }) => {
-              ScrollTrigger.refresh();
-            });
-          }
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([
+            jsonLdWebPage,
+            jsonLdServices,
+            jsonLdFaq,
+          ]),
         }}
       />
+
+      {/* 1.2s Rapid Geometric Initial Preloader */}
+      <Preloader />
 
       {/* Desktop Dynamic Custom Cursor */}
       <CustomCursor />
@@ -41,7 +40,7 @@ export default function Home() {
           <Navbar />
 
           {/* Main Experience Flow */}
-          <main className="flex-1 w-full">
+          <main id="main-content" className="flex-1 w-full">
             {/* 01: Hero Section with 60fps GPU Canvas Bridge */}
             <Hero />
 

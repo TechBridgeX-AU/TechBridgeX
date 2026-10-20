@@ -1,7 +1,4 @@
-"use client";
-
 import React from "react";
-import { motion } from "framer-motion";
 import { CanvasBridgeHero } from "@/components/animations/CanvasBridgeHero";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { ArrowDown, ArrowUpRight, Sparkles } from "lucide-react";
@@ -26,25 +23,15 @@ export function Hero() {
 
       {/* Top Technical Metadata Bar */}
       <div className="relative z-10 max-w-7xl mx-auto w-full flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs font-mono text-[#A0A6B2]">
-        <motion.div
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 max-w-full"
-        >
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 max-w-full">
           <span className="w-2 h-2 rounded-full bg-[#FF6A00] animate-pulse shrink-0" />
           <span className="text-white font-medium tracking-wide">WORLDWIDE LABS</span>
-        </motion.div>
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          className="hidden md:inline-flex items-center gap-2 text-white/50"
-        >
+        <div className="hidden md:inline-flex items-center gap-2 text-white/50">
           <Sparkles className="w-3.5 h-3.5 text-[#FF6A00]" />
           <span>TECHBRIDGEX GLOBAL CREATIVE ENGINEERING LAB</span>
-        </motion.div>
+        </div>
       </div>
 
       {/* Center Kinetic Headline & Narrative */}
@@ -52,53 +39,28 @@ export function Hero() {
         <div className="max-w-4xl space-y-4 sm:space-y-6">
           <h1 className="font-display text-4xl xs:text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-black tracking-tighter text-[#F4F5F7] leading-[0.94] uppercase select-none">
             {/* Word 1: Technology */}
-            <motion.span
-              initial={{ opacity: 0, x: -40 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
-              className="block"
-            >
+            <span className="block">
               Technology
-            </motion.span>
+            </span>
 
             {/* Word 2: Built For */}
-            <motion.span
-              initial={{ opacity: 0, y: 40 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
-              className="block text-[#A0A6B2]"
-            >
+            <span className="block text-[#A0A6B2]">
               Built For
-            </motion.span>
+            </span>
 
             {/* Word 3: Growth. */}
-            <motion.span
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.8, delay: 0.8, ease: [0.16, 1, 0.3, 1] }}
-              className="block text-transparent bg-clip-text bg-gradient-to-r from-[#FF5400] via-[#FF7A00] to-[#FFA040] glow-orange"
-            >
+            <span className="block text-transparent bg-clip-text bg-gradient-to-r from-[#FF5400] via-[#FF7A00] to-[#FFA040] glow-orange">
               Growth.
-            </motion.span>
+            </span>
           </h1>
 
           {/* Subtitle & Value Proposition */}
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 1 }}
-            className="text-base sm:text-lg md:text-2xl text-[#A0A6B2] max-w-2xl font-sans font-normal leading-relaxed pt-1 sm:pt-2"
-          >
+          <p className="text-base sm:text-lg md:text-2xl text-[#A0A6B2] max-w-2xl font-sans font-normal leading-relaxed pt-1 sm:pt-2">
             We bridge ideas, world-class design, custom software engineering, and revenue growth for ambitious enterprises worldwide — across America, Canada, Australia, and beyond.
-          </motion.p>
+          </p>
 
           {/* Action CTAs */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 1.2 }}
-            className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 sm:gap-4 pt-4 sm:pt-6 w-full sm:w-auto"
-          >
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 sm:gap-4 pt-4 sm:pt-6 w-full sm:w-auto">
             <MagneticButton
               href="#contact"
               variant="primary"
@@ -118,7 +80,7 @@ export function Hero() {
             >
               Explore Capabilities <ArrowDown className="w-4 h-4 ml-1" />
             </MagneticButton>
-          </motion.div>
+          </div>
         </div>
       </div>
 

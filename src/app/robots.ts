@@ -6,10 +6,10 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/", "/_next/"],
+        disallow: ["/api/"],
       },
     ],
-    sitemap: "https://techbridgex.com/sitemap.xml",
-    host: "https://techbridgex.com",
+    sitemap: "https://www.techbridgex.com.au/sitemap.xml",
+    host: "https://www.techbridgex.com.au",
   };
 }

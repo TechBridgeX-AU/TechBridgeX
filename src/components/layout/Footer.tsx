@@ -1,37 +1,9 @@
-"use client";
-
-import React, { useEffect, useState } from "react";
-import { getGlobalHubTimes, type WorldClockTime } from "@/lib/utils";
-import { ArrowUpRight, Globe2 } from "lucide-react";
+import React from "react";
+import { WorldClockWidget } from "@/components/layout/WorldClockWidget";
+import { ArrowUpRight } from "lucide-react";
 
 export function Footer() {
-  const [hubTimes, setHubTimes] = useState<WorldClockTime[]>([]);
-  const [activeHubIndex, setActiveHubIndex] = useState<number>(0);
-  const [currentYear, setCurrentYear] = useState<number>(2026);
-
-  useEffect(() => {
-    setHubTimes(getGlobalHubTimes());
-    setCurrentYear(new Date().getFullYear());
-
-    const clockInterval = setInterval(() => {
-      setHubTimes(getGlobalHubTimes());
-    }, 1000);
-
-    const rotationInterval = setInterval(() => {
-      setActiveHubIndex((prev) => (prev + 1) % 4);
-    }, 3500);
-
-    return () => {
-      clearInterval(clockInterval);
-      clearInterval(rotationInterval);
-    };
-  }, []);
-
-  const activeHub = hubTimes[activeHubIndex] || {
-    hub: "WORLDWIDE",
-    code: "UTC",
-    time: "00:00:00",
-  };
+  const currentYear = new Date().getFullYear();
 
   return (
     <footer className="relative bg-[#14171A] border-t border-white/10 pt-16 sm:pt-20 pb-10 sm:pb-12 overflow-hidden">
@@ -58,41 +30,14 @@ export function Footer() {
               We design, build and grow high-performance digital products, web platforms, and custom software for ambitious enterprises across America, Canada, Australia, and worldwide.
             </p>
 
-            {/* Live Synchronized Global Clocks Bar */}
-            <div className="space-y-2.5">
-              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-white/[0.03] border border-white/10 max-w-full">
-                <Globe2 className="w-3.5 h-3.5 text-[#FF6A00] shrink-0 animate-spin-slow" />
-                <span className="font-mono text-[11px] sm:text-xs text-[#A0A6B2]">
-                  {activeHub.hub} ({activeHub.code}):{" "}
-                  <strong className="text-white font-semibold">{activeHub.time}</strong>
-                </span>
-                <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse ml-1" />
-              </div>
-
-              {/* Multi-region pills */}
-              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                {hubTimes.map((h, idx) => (
-                  <button
-                    key={h.hub}
-                    type="button"
-                    onClick={() => setActiveHubIndex(idx)}
-                    className={`px-2.5 py-1 rounded-md font-mono text-[10px] sm:text-[11px] transition-all cursor-pointer ${
-                      activeHubIndex === idx
-                        ? "bg-[#FF6A00]/20 border border-[#FF6A00] text-[#FF6A00] font-semibold"
-                        : "bg-white/[0.02] border border-white/5 text-white/50 hover:text-white"
-                    }`}
-                  >
-                    {h.hub.slice(0, 3)} {h.time}
-                  </button>
-                ))}
-              </div>
-            </div>
+            {/* Live Synchronized Global Clocks Client Widget */}
+            <WorldClockWidget />
           </div>
 
           {/* Quick Navigation Links */}
           <div className="md:col-span-3 space-y-3 sm:space-y-4">
             <h4 className="font-mono text-xs uppercase tracking-widest text-[#FF6A00]">
-              // DIRECTORY
+              {"// DIRECTORY"}
             </h4>
             <ul className="space-y-2.5 font-mono text-xs text-[#A0A6B2]">
               <li>
@@ -126,7 +71,7 @@ export function Footer() {
           {/* Studio Presence & Direct Contact */}
           <div className="md:col-span-3 space-y-3 sm:space-y-4">
             <h4 className="font-mono text-xs uppercase tracking-widest text-[#FF6A00]">
-              // GLOBAL PRESENCE
+              {"// GLOBAL PRESENCE"}
             </h4>
             <div className="space-y-2 text-xs font-mono text-[#A0A6B2]">
               <p className="text-white font-medium">WORLDWIDE LABS & CLIENTS</p>
