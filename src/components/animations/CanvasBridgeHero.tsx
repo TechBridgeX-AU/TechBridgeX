@@ -42,6 +42,7 @@ export function CanvasBridgeHero() {
     let isVisible = true;
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     let nodes: NodePoint[] = [];
     let connections: Connection[] = [];
@@ -52,7 +53,7 @@ export function CanvasBridgeHero() {
       height = window.innerHeight;
       canvas.width = width * dpr;
       canvas.height = height * dpr;
-      ctx.scale(dpr, dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       initNetwork();
     };
 
@@ -323,8 +324,18 @@ export function CanvasBridgeHero() {
         ctx.shadowBlur = 0;
       }
 
-      animationFrameId = requestAnimationFrame(render);
+      if (!prefersReducedMotion) {
+        animationFrameId = requestAnimationFrame(render);
+      }
     };
+
+    if (prefersReducedMotion) {
+      render();
+      return () => {
+        window.removeEventListener("resize", handleResize);
+        observer.disconnect();
+      };
+    }
 
     animationFrameId = requestAnimationFrame(render);
 

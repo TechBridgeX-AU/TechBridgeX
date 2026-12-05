@@ -6,50 +6,33 @@ import { MagneticButton } from "@/components/ui/MagneticButton";
 import { CheckCircle2, Send } from "lucide-react";
 
 export function ContactForm() {
-  const [selectedScopes, setSelectedScopes] = useState<string[]>(["Web Application"]);
-  const [budget, setBudget] = useState<string>("$25k - $50k USD");
   const [submitted, setSubmitted] = useState<boolean>(false);
   const [formData, setFormData] = useState({
-    name: "",
+    fullName: "",
     email: "",
-    company: "",
+    phone: "",
+    service: "Website Design & Development",
     message: "",
   });
 
-  const availableScopes = [
-    "Web Application",
-    "Custom Software",
-    "Mobile App (iOS/Android)",
+  const serviceOptions = [
+    "Website Design & Development",
+    "Custom Software Development",
+    "Mobile App Development",
     "Digital Marketing",
-    "SEO & Search Growth",
-    "Cloud Architecture",
+    "Search Engine Optimisation (SEO)",
+    "Cloud & Hosting Solutions",
+    "Not Sure Yet — Need Advice",
   ];
-
-  const budgetTiers = [
-    "< $15k USD",
-    "$15k - $35k USD",
-    "$35k - $75k USD",
-    "$75k+ USD",
-  ];
-
-  const toggleScope = (scope: string) => {
-    if (selectedScopes.includes(scope)) {
-      if (selectedScopes.length > 1) {
-        setSelectedScopes(selectedScopes.filter((s) => s !== scope));
-      }
-    } else {
-      setSelectedScopes([...selectedScopes, scope]);
-    }
-  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name || !formData.email) return;
+    if (!formData.fullName.trim() || !formData.email.trim()) return;
     setSubmitted(true);
   };
 
   return (
-    <div className="p-5 sm:p-8 md:p-12 rounded-2xl sm:rounded-3xl bg-[#1E2228] border border-white/10 shadow-2xl relative overflow-hidden">
+    <div className="p-6 sm:p-8 md:p-10 rounded-2xl sm:rounded-3xl bg-[#1E2228] border border-white/10 shadow-2xl relative overflow-hidden">
       <AnimatePresence mode="wait">
         {!submitted ? (
           <motion.form
@@ -58,160 +41,160 @@ export function ContactForm() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onSubmit={handleSubmit}
-            className="space-y-6 sm:space-y-8"
+            className="space-y-5 sm:space-y-6"
           >
-            {/* Step 1: Project Scope Multi-Pills */}
-            <div className="space-y-3">
-              <label className="font-mono text-[11px] sm:text-xs uppercase tracking-wider text-[#A0A6B2] block">
-                01 // WHAT DO YOU NEED ASSISTANCE WITH? (SELECT ALL THAT APPLY)
-              </label>
-              <div className="flex flex-wrap gap-2 sm:gap-2.5">
-                {availableScopes.map((scope) => {
-                  const isSelected = selectedScopes.includes(scope);
-                  return (
-                    <button
-                      key={scope}
-                      type="button"
-                      onClick={() => toggleScope(scope)}
-                      className={`px-3 py-1.5 sm:px-4 sm:py-2 rounded-full font-mono text-[11px] sm:text-xs transition-all duration-200 cursor-pointer ${
-                        isSelected
-                          ? "bg-[#FF6A00] text-black font-semibold shadow-[0_0_15px_rgba(255,106,0,0.4)]"
-                          : "bg-white/[0.04] text-[#A0A6B2] border border-white/10 hover:border-white/30 hover:text-white"
-                      }`}
-                    >
-                      {isSelected ? `✓ ${scope}` : `+ ${scope}`}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Step 2: Budget Range Pills */}
-            <div className="space-y-3">
-              <label className="font-mono text-[11px] sm:text-xs uppercase tracking-wider text-[#A0A6B2] block">
-                02 // ESTIMATED BUDGET RANGE
-              </label>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5">
-                {budgetTiers.map((tier) => {
-                  const isSelected = budget === tier;
-                  return (
-                    <button
-                      key={tier}
-                      type="button"
-                      onClick={() => setBudget(tier)}
-                      className={`py-2 px-2.5 sm:py-2.5 sm:px-3 text-center rounded-xl font-mono text-[11px] sm:text-xs transition-all duration-200 cursor-pointer ${
-                        isSelected
-                          ? "bg-[#FF6A00]/15 border border-[#FF6A00] text-[#FF6A00] font-bold shadow-[0_0_15px_rgba(255,106,0,0.25)]"
-                          : "bg-white/[0.03] text-[#A0A6B2] border border-white/10 hover:border-white/20 hover:text-white"
-                      }`}
-                    >
-                      {tier}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Step 3: Contact Details */}
-            <div className="space-y-4">
-              <label className="font-mono text-[11px] sm:text-xs uppercase tracking-wider text-[#A0A6B2] block">
-                03 // YOUR CONTACT DETAILS
-              </label>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-                <div>
-                  <input
-                    type="text"
-                    required
-                    placeholder="Your Name *"
-                    value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full px-4 py-3 sm:px-5 sm:py-3.5 rounded-xl bg-white/[0.03] border border-white/10 text-white placeholder-white/30 text-base sm:text-sm focus:outline-none focus:border-[#FF6A00] focus:ring-1 focus:ring-[#FF6A00] transition-colors"
-                  />
-                </div>
-
-                <div>
-                  <input
-                    type="email"
-                    required
-                    placeholder="Work Email *"
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full px-4 py-3 sm:px-5 sm:py-3.5 rounded-xl bg-white/[0.03] border border-white/10 text-white placeholder-white/30 text-base sm:text-sm focus:outline-none focus:border-[#FF6A00] focus:ring-1 focus:ring-[#FF6A00] transition-colors"
-                  />
-                </div>
-              </div>
-
-              <div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+              <div className="space-y-2">
+                <label
+                  htmlFor="contact-full-name"
+                  className="font-sans text-xs sm:text-sm font-medium text-[#F4F5F7] block"
+                >
+                  Full Name <span className="text-[#FF6A00]">*</span>
+                </label>
                 <input
+                  id="contact-full-name"
                   type="text"
-                  placeholder="Company / Organization Name"
-                  value={formData.company}
-                  onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                  className="w-full px-4 py-3 sm:px-5 sm:py-3.5 rounded-xl bg-white/[0.03] border border-white/10 text-white placeholder-white/30 text-base sm:text-sm focus:outline-none focus:border-[#FF6A00] focus:ring-1 focus:ring-[#FF6A00] transition-colors"
+                  required
+                  placeholder="Your full name"
+                  value={formData.fullName}
+                  onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
+                  className="w-full px-4 py-3 sm:py-3.5 rounded-xl bg-white/[0.03] border border-white/10 text-white placeholder-white/35 text-base sm:text-sm focus:outline-none focus:border-[#FF6A00] focus:ring-1 focus:ring-[#FF6A00] transition-colors"
                 />
               </div>
 
-              <div>
-                <textarea
-                  rows={4}
-                  placeholder="Briefly describe your project, technical vision, or timeline..."
-                  value={formData.message}
-                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  className="w-full px-4 py-3 sm:px-5 sm:py-3.5 rounded-xl bg-white/[0.03] border border-white/10 text-white placeholder-white/30 text-base sm:text-sm focus:outline-none focus:border-[#FF6A00] focus:ring-1 focus:ring-[#FF6A00] transition-colors resize-none"
+              <div className="space-y-2">
+                <label
+                  htmlFor="contact-email"
+                  className="font-sans text-xs sm:text-sm font-medium text-[#F4F5F7] block"
+                >
+                  Email Address <span className="text-[#FF6A00]">*</span>
+                </label>
+                <input
+                  id="contact-email"
+                  type="email"
+                  required
+                  placeholder="you@yourbusiness.com.au"
+                  value={formData.email}
+                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                  className="w-full px-4 py-3 sm:py-3.5 rounded-xl bg-white/[0.03] border border-white/10 text-white placeholder-white/35 text-base sm:text-sm focus:outline-none focus:border-[#FF6A00] focus:ring-1 focus:ring-[#FF6A00] transition-colors"
                 />
               </div>
             </div>
 
-            {/* Submit Button */}
-            <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
-              <div className="font-mono text-[10px] sm:text-xs text-[#646C79] text-center sm:text-left">
-                🔒 256-BIT ENCRYPTED TRANSMISSION
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+              <div className="space-y-2">
+                <label
+                  htmlFor="contact-phone"
+                  className="font-sans text-xs sm:text-sm font-medium text-[#F4F5F7] block"
+                >
+                  Phone Number
+                </label>
+                <input
+                  id="contact-phone"
+                  type="tel"
+                  placeholder="04XX XXX XXX"
+                  value={formData.phone}
+                  onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                  className="w-full px-4 py-3 sm:py-3.5 rounded-xl bg-white/[0.03] border border-white/10 text-white placeholder-white/35 text-base sm:text-sm focus:outline-none focus:border-[#FF6A00] focus:ring-1 focus:ring-[#FF6A00] transition-colors"
+                />
               </div>
+
+              <div className="space-y-2">
+                <label
+                  htmlFor="contact-service"
+                  className="font-sans text-xs sm:text-sm font-medium text-[#F4F5F7] block"
+                >
+                  Service of Interest
+                </label>
+                <select
+                  id="contact-service"
+                  value={formData.service}
+                  onChange={(e) => setFormData({ ...formData, service: e.target.value })}
+                  className="w-full px-4 py-3 sm:py-3.5 rounded-xl bg-[#14171A] border border-white/10 text-white text-base sm:text-sm focus:outline-none focus:border-[#FF6A00] focus:ring-1 focus:ring-[#FF6A00] transition-colors cursor-pointer"
+                >
+                  {serviceOptions.map((option) => (
+                    <option key={option} value={option} className="bg-[#1E2228] text-white">
+                      {option}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <label
+                htmlFor="contact-message"
+                className="font-sans text-xs sm:text-sm font-medium text-[#F4F5F7] block"
+              >
+                How Can We Help?
+              </label>
+              <textarea
+                id="contact-message"
+                rows={4}
+                placeholder="Tell us a little about your business, what you'd like to achieve, or any questions you have..."
+                value={formData.message}
+                onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                className="w-full px-4 py-3 sm:py-3.5 rounded-xl bg-white/[0.03] border border-white/10 text-white placeholder-white/35 text-base sm:text-sm focus:outline-none focus:border-[#FF6A00] focus:ring-1 focus:ring-[#FF6A00] transition-colors resize-none"
+              />
+            </div>
+
+            <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
+              <p className="font-sans text-xs text-[#A0A6B2] text-center sm:text-left">
+                No obligation — we&apos;ll reply with clear, practical advice.
+              </p>
 
               <MagneticButton
+                type="submit"
                 variant="primary"
                 size="lg"
                 cursorLabel="SEND"
                 className="w-full sm:w-auto justify-center"
               >
-                Transmit Brief <Send className="w-4 h-4 ml-1" />
+                Send Enquiry <Send className="w-4 h-4 ml-1" />
               </MagneticButton>
             </div>
           </motion.form>
         ) : (
           <motion.div
             key="success"
-            initial={{ opacity: 0, scale: 0.95 }}
+            initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="py-16 text-center space-y-6"
+            className="py-12 sm:py-16 text-center space-y-5"
           >
             <div className="w-16 h-16 rounded-full bg-[#FF6A00]/15 border-2 border-[#FF6A00] flex items-center justify-center mx-auto text-[#FF6A00]">
               <CheckCircle2 className="w-8 h-8" />
             </div>
 
             <div className="space-y-2">
-              <span className="font-mono text-xs text-[#FF6A00] tracking-widest uppercase">
-                {"// TRANSMISSION CONFIRMED"}
+              <span className="font-sans text-xs font-semibold text-[#FF6A00] tracking-wider uppercase block">
+                Enquiry Received
               </span>
-              <h3 className="font-display text-3xl sm:text-4xl font-bold text-white">
-                Brief Received, {formData.name || "Partner"}!
+              <h3 className="font-display text-2xl sm:text-3xl font-bold text-white">
+                Thanks, {formData.fullName}!
               </h3>
-              <p className="text-[#A0A6B2] text-base max-w-lg mx-auto font-sans">
-                Our lead technical architects are reviewing your specifications. Expect a detailed initial roadmap to arrive at <span className="text-white font-medium">{formData.email}</span> shortly.
+              <p className="text-[#A0A6B2] text-sm sm:text-base max-w-md mx-auto font-sans leading-relaxed">
+                We&apos;ve received your enquiry regarding{" "}
+                <span className="text-white font-medium">{formData.service}</span> and will reply to{" "}
+                <span className="text-white font-medium">{formData.email}</span> shortly.
               </p>
             </div>
 
-            <div className="pt-4">
+            <div className="pt-2">
               <button
                 type="button"
                 onClick={() => {
                   setSubmitted(false);
-                  setFormData({ name: "", email: "", company: "", message: "" });
+                  setFormData({
+                    fullName: "",
+                    email: "",
+                    phone: "",
+                    service: "Website Design & Development",
+                    message: "",
+                  });
                 }}
-                className="font-mono text-xs text-[#FF6A00] hover:underline cursor-pointer"
+                className="font-sans text-xs font-medium text-[#FF6A00] hover:underline cursor-pointer"
               >
-                ← Submit another inquiry
+                Send another enquiry
               </button>
             </div>
           </motion.div>

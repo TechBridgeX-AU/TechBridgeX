@@ -2,31 +2,28 @@ import type { Metadata } from "next";
 
 export const siteConfig = {
   name: "TechBridgeX",
-  legalName: "TechBridgeX Global Creative Technology Studio",
-  domain: "techbridgex.com",
+  legalName: "TechBridgeX Digital Technology Partner",
+  domain: "techbridgex.com.au",
   url: "https://www.techbridgex.com.au",
-  tagline: "Technology built for worldwide growth.",
-  title: "TechBridgeX — Technology Built for Worldwide Digital Growth",
+  tagline: "Technology made simple. Business made better.",
+  title: "TechBridgeX — Websites, Custom Software & Digital Growth",
   description:
-    "TechBridgeX is a global creative technology studio & engineering lab bridging design, custom software, and digital growth engines for enterprises worldwide.",
+    "TechBridgeX builds websites, develops custom software, and helps Australian and international businesses reach more customers online.",
   keywords: [
     "TechBridgeX",
-    "Global Digital Technology Studio",
-    "Custom Software Engineering Worldwide",
-    "Web Design & Development USA Canada Australia",
-    "Full-Stack Web Applications",
-    "Enterprise Software Solutions",
+    "Website Design & Development Australia",
+    "Custom Software Development",
     "Mobile App Development",
-    "SEO & Search Growth Global",
-    "Next.js Engineers",
-    "Cloud Architecture & High-Performance Engineering",
-    "Worldwide Digital Product Studio",
+    "Digital Marketing",
+    "Search Engine Optimisation (SEO)",
+    "Cloud & Hosting Solutions",
+    "Business Technology Partner",
   ],
-  authors: [{ name: "TechBridgeX Studio", url: "https://www.techbridgex.com.au" }],
+  authors: [{ name: "TechBridgeX", url: "https://www.techbridgex.com.au" }],
   creator: "TechBridgeX",
   publisher: "TechBridgeX",
-  locale: "en_US",
-  locations: ["United States", "Canada", "Australia", "United Kingdom", "Worldwide"],
+  locale: "en_AU",
+  locations: ["Australia", "United States", "Canada", "United Kingdom", "Worldwide"],
   email: "info@techbridgex.com.au",
 };
 
@@ -99,14 +96,12 @@ export const jsonLdOrganization = {
     { "@type": "AdministrativeArea", name: "Worldwide" },
   ],
   knowsAbout: [
-    "Web Application Development",
-    "Custom Software Engineering",
-    "Mobile Applications",
-    "Digital Marketing Strategy",
-    "Search Engine Optimization (SEO)",
-    "Cloud Architecture",
-    "Distributed Edge Systems",
-    "Next.js App Router Architecture",
+    "Website Design & Development",
+    "Custom Software Development",
+    "Mobile App Development",
+    "Digital Marketing",
+    "Search Engine Optimisation (SEO)",
+    "Cloud & Hosting Solutions",
   ],
   sameAs: [
     "https://linkedin.com/company/techbridgex",
@@ -157,58 +152,67 @@ export const jsonLdServices = {
   "@context": "https://schema.org",
   "@type": "Service",
   "@id": `${siteConfig.url}/#services`,
-  serviceType: "Creative Technology Studio & Engineering Lab",
+  serviceType: "Website Design, Custom Software & Digital Growth",
   provider: {
     "@id": `${siteConfig.url}/#organization`,
   },
-  areaServed: "Worldwide",
+  areaServed: ["Australia", "Worldwide"],
   hasOfferCatalog: {
     "@type": "OfferCatalog",
-    name: "TechBridgeX Digital Capabilities",
+    name: "TechBridgeX Services",
     itemListElement: [
       {
         "@type": "Offer",
         itemOffered: {
           "@type": "Service",
-          name: "Web Design & Development",
+          name: "Website Design & Development",
           description:
-            "Award-caliber, blazing fast web applications engineered with Next.js, TypeScript, and modern headless architecture.",
+            "Professional websites designed to help your business stand out, build trust, and attract more enquiries.",
         },
       },
       {
         "@type": "Offer",
         itemOffered: {
           "@type": "Service",
-          name: "Custom Software Engineering",
+          name: "Custom Software Development",
           description:
-            "Robust cloud-native backends, microservices, and bespoke software automating enterprise workflows.",
+            "Software built around your business to simplify everyday tasks and save time.",
         },
       },
       {
         "@type": "Offer",
         itemOffered: {
           "@type": "Service",
-          name: "Mobile Applications",
+          name: "Mobile App Development",
           description:
-            "Fluid iOS & Android applications with native performance, gesture physics, and real-time offline sync.",
+            "Easy-to-use mobile apps for iOS and Android that connect your business with your customers.",
         },
       },
       {
         "@type": "Offer",
         itemOffered: {
           "@type": "Service",
-          name: "Digital Marketing & Growth Engines",
+          name: "Digital Marketing",
           description:
-            "Data-driven acquisition funnels, conversion optimization, and automated lead routing.",
+            "Practical online marketing to reach more people, build your brand, and generate new enquiries.",
         },
       },
       {
         "@type": "Offer",
         itemOffered: {
           "@type": "Service",
-          name: "SEO & Search Engine Dominance",
+          name: "Search Engine Optimisation (SEO)",
           description:
-            "Deep technical search infrastructure, semantic schema graphs, sub-second TTFB, and Core Web Vitals optimization.",
+            "Improve your visibility on Google so potential customers find your business online.",
+        },
+      },
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: "Cloud & Hosting Solutions",
+          description:
+            "Reliable cloud and website hosting solutions that keep your business systems running smoothly.",
         },
       },
     ],
@@ -222,26 +226,26 @@ export const jsonLdFaq = {
   mainEntity: [
     {
       "@type": "Question",
-      name: "Where does TechBridgeX operate and provide engineering services?",
+      name: "What services does TechBridgeX provide?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "TechBridgeX operates as a global creative technology studio collaborating with enterprises across the United States, Canada, Australia, the United Kingdom, and worldwide.",
+        text: "TechBridgeX provides website design and development, custom software development, mobile app development, digital marketing, search engine optimisation (SEO), and cloud and hosting solutions.",
       },
     },
     {
       "@type": "Question",
-      name: "What technologies does TechBridgeX build with?",
+      name: "Who does TechBridgeX work with?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "We specialize in Next.js, React, TypeScript, Node.js, distributed cloud systems, PostgreSQL, Redis, React Native, and high-performance WebGL/Canvas graphics.",
+        text: "We work with small, medium, and large businesses across Australia and internationally.",
       },
     },
     {
       "@type": "Question",
-      name: "Who owns the code and intellectual property produced by TechBridgeX?",
+      name: "Do we need technical knowledge to work with TechBridgeX?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Clients retain 100% complete, unrestricted ownership of all codebases, Git repositories, designs, and cloud infrastructure.",
+        text: "No. We communicate in plain English and guide you through every step from planning and design through to launch and ongoing support.",
       },
     },
   ],

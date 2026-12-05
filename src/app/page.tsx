@@ -6,11 +6,13 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Hero } from "@/components/sections/Hero";
 import { WhoWeAre } from "@/components/sections/WhoWeAre";
 import { Capabilities } from "@/components/sections/Capabilities";
+import { HowWeHelp } from "@/components/sections/HowWeHelp";
 import { TheBridge } from "@/components/sections/TheBridge";
 import { WhyTechBridgeX } from "@/components/sections/WhyTechBridgeX";
-import { StatementMarquee } from "@/components/sections/StatementMarquee";
+import { OurWork } from "@/components/sections/OurWork";
 import { Contact } from "@/components/sections/Contact";
 import { Footer } from "@/components/layout/Footer";
+import { portfolioProjects } from "@/data/projects";
 import { jsonLdWebPage, jsonLdServices, jsonLdFaq } from "@/lib/metadata";
 
 export default function Home() {
@@ -27,7 +29,7 @@ export default function Home() {
         }}
       />
 
-      {/* 1.2s Rapid Geometric Initial Preloader */}
+      {/* Rapid Geometric Initial Preloader */}
       <Preloader />
 
       {/* Desktop Dynamic Custom Cursor */}
@@ -41,29 +43,32 @@ export default function Home() {
 
           {/* Main Experience Flow */}
           <main id="main-content" className="flex-1 w-full">
-            {/* 01: Hero Section with 60fps GPU Canvas Bridge */}
+            {/* 01: Hero */}
             <Hero />
 
-            {/* 02: Who We Are & Scroll Typography Reveal */}
+            {/* 02: Who We Are */}
             <WhoWeAre />
 
-            {/* 03: Capabilities & Interactive Micro-Schematics */}
+            {/* 03: What We Do */}
             <Capabilities />
 
-            {/* 04: The Bridge (Pinned Horizontal Journey) */}
+            {/* 04: How We Can Help */}
+            <HowWeHelp />
+
+            {/* 05: How We Work */}
             <TheBridge />
 
-            {/* 05: Why TechBridgeX & Agency Comparative Matrix */}
+            {/* 06: Why Choose Us */}
             <WhyTechBridgeX />
 
-            {/* 06: Velocity-Responsive Statement Marquee */}
-            <StatementMarquee />
+            {/* 07: Our Work */}
+            <OurWork projects={portfolioProjects} />
 
-            {/* 07: Project Inception Interactive Form */}
+            {/* 08: Contact Us */}
             <Contact />
           </main>
 
-          {/* Minimalist Studio Footer with Real-Time Multi-Region World Clocks */}
+          {/* Clean Studio Footer */}
           <Footer />
         </div>
       </SmoothScroll>

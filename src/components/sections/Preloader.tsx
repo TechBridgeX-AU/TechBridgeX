@@ -2,12 +2,14 @@
 
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 export function Preloader({ onComplete }: { onComplete?: () => void }) {
+  const prefersReducedMotion = useReducedMotion();
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
-    // 1.2s rapid geometric trace
+    const delay = prefersReducedMotion ? 150 : 900;
     const timer = setTimeout(() => {
       setVisible(false);
       onComplete?.();
@@ -18,18 +20,20 @@ export function Preloader({ onComplete }: { onComplete?: () => void }) {
           })
           .catch(() => {});
       }
-    }, 1200);
+    }, delay);
 
     return () => clearTimeout(timer);
-  }, [onComplete]);
+  }, [onComplete, prefersReducedMotion]);
+
+  if (prefersReducedMotion) return null;
 
   return (
     <AnimatePresence>
       {visible && (
         <motion.div
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, y: -20 }}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          exit={{ opacity: 0, y: -16 }}
+          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
           className="fixed inset-0 z-[99999] bg-[#14171A] flex flex-col items-center justify-center pointer-events-none"
         >
           {/* Central Geometric Convergence */}
@@ -52,7 +56,7 @@ export function Preloader({ onComplete }: { onComplete?: () => void }) {
                 <motion.span
                   initial={{ opacity: 0, scale: 0.5 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.25, delay: 0.1 }}
+                  transition={{ duration: 0.2, delay: 0.05 }}
                   className="text-white"
                 >
                   T
@@ -60,7 +64,7 @@ export function Preloader({ onComplete }: { onComplete?: () => void }) {
                 <motion.span
                   initial={{ opacity: 0, scale: 0.5 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.25, delay: 0.3 }}
+                  transition={{ duration: 0.2, delay: 0.2 }}
                   className="text-[#A0A6B2]"
                 >
                   ·B·
@@ -68,7 +72,7 @@ export function Preloader({ onComplete }: { onComplete?: () => void }) {
                 <motion.span
                   initial={{ opacity: 0, scale: 0.5 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.25, delay: 0.5 }}
+                  transition={{ duration: 0.2, delay: 0.35 }}
                   className="text-[#FF6A00] glow-orange"
                 >
                   X
@@ -80,14 +84,14 @@ export function Preloader({ onComplete }: { onComplete?: () => void }) {
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.6 }}
+              transition={{ duration: 0.35, delay: 0.4 }}
               className="flex flex-col items-center gap-1.5"
             >
               <span className="font-display font-bold text-sm tracking-[0.25em] text-white">
                 TECHBRIDGEX
               </span>
-              <span className="font-mono text-[9px] text-[#FF6A00] tracking-widest uppercase">
-                GLOBAL CREATIVE ENGINEERING LABS
+              <span className="font-mono text-[10px] text-[#FF6A00] tracking-widest uppercase">
+                YOUR DIGITAL TECHNOLOGY PARTNER
               </span>
             </motion.div>
           </div>
