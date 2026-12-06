@@ -19,7 +19,7 @@ export function ContactForm() {
     "Website Design & Development",
     "Custom Software Development",
     "Mobile App Development",
-    "Digital Marketing",
+    "Social Media Presence",
     "Search Engine Optimisation (SEO)",
     "Cloud & Hosting Solutions",
     "Not Sure Yet — Need Advice",

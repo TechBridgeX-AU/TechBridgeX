@@ -14,7 +14,7 @@ export const siteConfig = {
     "Website Design & Development Australia",
     "Custom Software Development",
     "Mobile App Development",
-    "Digital Marketing",
+    "Social Media Presence",
     "Search Engine Optimisation (SEO)",
     "Cloud & Hosting Solutions",
     "Business Technology Partner",
@@ -38,9 +38,6 @@ export const defaultMetadata: Metadata = {
   creator: siteConfig.creator,
   publisher: siteConfig.publisher,
   metadataBase: new URL(siteConfig.url),
-  alternates: {
-    canonical: siteConfig.url,
-  },
   openGraph: {
     type: "website",
     locale: siteConfig.locale,
@@ -53,7 +50,7 @@ export const defaultMetadata: Metadata = {
         url: `${siteConfig.url}/og-image.png`,
         width: 1200,
         height: 630,
-        alt: "TechBridgeX — Global Creative Technology Studio & Engineering Lab",
+        alt: siteConfig.title,
       },
     ],
   },
@@ -99,7 +96,7 @@ export const jsonLdOrganization = {
     "Website Design & Development",
     "Custom Software Development",
     "Mobile App Development",
-    "Digital Marketing",
+    "Social Media Presence",
     "Search Engine Optimisation (SEO)",
     "Cloud & Hosting Solutions",
   ],
@@ -120,7 +117,7 @@ export const jsonLdWebSite = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   "@id": `${siteConfig.url}/#website`,
-  url: `${siteConfig.url}/`,
+  url: siteConfig.url,
   name: siteConfig.name,
   description: siteConfig.description,
   publisher: {
@@ -140,7 +137,7 @@ export const jsonLdWebPage = {
   isPartOf: {
     "@type": "WebSite",
     "@id": `${siteConfig.url}/#website`,
-    url: `${siteConfig.url}/`,
+    url: siteConfig.url,
     name: siteConfig.name,
   },
   about: {
@@ -192,9 +189,9 @@ export const jsonLdServices = {
         "@type": "Offer",
         itemOffered: {
           "@type": "Service",
-          name: "Digital Marketing",
+          name: "Social Media Presence",
           description:
-            "Practical online marketing to reach more people, build your brand, and generate new enquiries.",
+            "Consistent branding, visual content, and profile management that keep your business active and engaging across social platforms.",
         },
       },
       {
@@ -229,7 +226,7 @@ export const jsonLdFaq = {
       name: "What services does TechBridgeX provide?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "TechBridgeX provides website design and development, custom software development, mobile app development, digital marketing, search engine optimisation (SEO), and cloud and hosting solutions.",
+        text: "TechBridgeX provides website design and development, custom software development, mobile app development, social media presence, search engine optimisation (SEO), and cloud and hosting solutions.",
       },
     },
     {

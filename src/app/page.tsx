@@ -12,8 +12,15 @@ import { WhyTechBridgeX } from "@/components/sections/WhyTechBridgeX";
 import { OurWork } from "@/components/sections/OurWork";
 import { Contact } from "@/components/sections/Contact";
 import { Footer } from "@/components/layout/Footer";
+import type { Metadata } from "next";
 import { portfolioProjects } from "@/data/projects";
-import { jsonLdWebPage, jsonLdServices, jsonLdFaq } from "@/lib/metadata";
+import { jsonLdWebPage, jsonLdServices, siteConfig } from "@/lib/metadata";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: siteConfig.url,
+  },
+};
 
 export default function Home() {
   return (
@@ -24,7 +31,6 @@ export default function Home() {
           __html: JSON.stringify([
             jsonLdWebPage,
             jsonLdServices,
-            jsonLdFaq,
           ]),
         }}
       />

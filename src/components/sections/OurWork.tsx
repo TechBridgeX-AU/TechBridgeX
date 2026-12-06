@@ -52,6 +52,7 @@ export function OurWork({ projects = [], initialCount = 6 }: OurWorkProps) {
                         src={project.screenshotUrl}
                         alt={`${project.name} website preview`}
                         fill
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                         className="object-cover group-hover:scale-[1.02] transition-transform duration-500"
                       />
                     </div>

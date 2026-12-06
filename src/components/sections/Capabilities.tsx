@@ -4,7 +4,7 @@ import {
   Globe,
   Code2,
   Smartphone,
-  Megaphone,
+  Sparkles,
   Search,
   Cloud,
 } from "lucide-react";
@@ -36,10 +36,10 @@ export function Capabilities() {
       icon: Smartphone,
     },
     {
-      title: "Digital Marketing",
+      title: "Social Media Presence",
       description:
-        "Practical online campaigns that help you reach more people, strengthen your brand, and generate consistent new business enquiries.",
-      icon: Megaphone,
+        "Consistent branding, visual content, and profile management that keep your business active, credible, and engaging across social platforms.",
+      icon: Sparkles,
     },
     {
       title: "Search Engine Optimisation (SEO)",
