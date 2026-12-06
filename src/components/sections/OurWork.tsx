@@ -77,17 +77,19 @@ export function OurWork({ projects = [], initialCount = 6 }: OurWorkProps) {
                         )}
                       </div>
 
-                      <div className="flex items-center gap-3">
+                      <div className="flex items-center gap-3.5">
                         {project.logoUrl ? (
-                          <Image
-                            src={project.logoUrl}
-                            alt={`${project.name} logo`}
-                            width={36}
-                            height={36}
-                            className="rounded-lg object-contain bg-white/[0.04] p-1 border border-white/10 shrink-0"
-                          />
+                          <div className="w-10 h-10 rounded-xl bg-[#14171A] border border-white/15 overflow-hidden flex items-center justify-center shrink-0">
+                            <Image
+                              src={project.logoUrl}
+                              alt={`${project.name} official logo`}
+                              width={40}
+                              height={40}
+                              className="w-full h-full object-contain"
+                            />
+                          </div>
                         ) : (
-                          <div className="w-9 h-9 rounded-lg bg-white/[0.04] border border-white/10 flex items-center justify-center text-[#FF6A00] shrink-0">
+                          <div className="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-[#FF6A00] shrink-0">
                             <Globe className="w-4 h-4" />
                           </div>
                         )}

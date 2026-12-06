@@ -36,6 +36,7 @@ export const portfolioProjects: PortfolioProject[] = [
     services: ["Website Design & Development"],
     description:
       "Business website built for Masuta Bros Logistics to present their Australian freight and logistics services clearly online.",
+    logoUrl: "/projects/masutabros-logo.png",
     // screenshotUrl: "/projects/masutabros.webp",
     liveUrl: "https://masutabros.com",
   },
@@ -47,6 +48,7 @@ export const portfolioProjects: PortfolioProject[] = [
     services: ["Website Design & Development"],
     description:
       "Professional business website created for Gravity Financial to establish a clear, trustworthy online presence.",
+    logoUrl: "/projects/gravityfinancial-logo.png",
     // screenshotUrl: "/projects/gravityfinancial.webp",
     liveUrl: "https://www.gravityfinancial.com.au",
   },
@@ -58,6 +60,7 @@ export const portfolioProjects: PortfolioProject[] = [
     services: ["Website Design & Development"],
     description:
       "Business website developed for Kanav Infra Solutions showcasing their telecom infrastructure services and training programs.",
+    logoUrl: "/projects/kanavinfras-logo.jpg",
     // screenshotUrl: "/projects/kanavinfras.webp",
     liveUrl: "https://kanavinfras.com",
   },
