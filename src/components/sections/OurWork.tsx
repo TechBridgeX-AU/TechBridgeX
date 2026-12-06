@@ -79,12 +79,16 @@ export function OurWork({ projects = [], initialCount = 6 }: OurWorkProps) {
 
                       <div className="flex items-center gap-3.5">
                         {project.logoUrl ? (
-                          <div className="w-10 h-10 rounded-xl bg-[#14171A] border border-white/15 overflow-hidden flex items-center justify-center shrink-0">
+                          <div
+                            className={`w-11 h-11 rounded-xl border border-white/15 overflow-hidden flex items-center justify-center shrink-0 ${
+                              project.logoBg === "light" ? "bg-white p-1" : "bg-[#14171A]"
+                            }`}
+                          >
                             <Image
                               src={project.logoUrl}
                               alt={`${project.name} official logo`}
-                              width={40}
-                              height={40}
+                              width={44}
+                              height={44}
                               className="w-full h-full object-contain"
                             />
                           </div>
